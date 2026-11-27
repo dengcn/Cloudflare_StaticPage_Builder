@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/common/PageHeader.astro';
+import SectionRenderer from '../components/common/SectionRenderer.astro';
+import AboutBlock from '../components/modules/AboutBlock.astro';
+import { site } from '../config/active-client';
+---
+
+<BaseLayout title={site.about.title} description={site.about.description}>
+  <PageHeader
+    eyebrow={site.about.eyebrow}
+    title={site.about.title}
+    description={site.about.description}
+  />
+
+  <AboutBlock
+    section={{
+      type: 'about',
+      paragraphs: site.about.paragraphs,
+      values: site.about.values,
+      image: site.about.image,
+    }}
+  />
+
+  <SectionRenderer sections={site.about.sections} />
+</BaseLayout>

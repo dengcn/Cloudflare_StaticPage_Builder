@@ -1,0 +1,52 @@
+---
+import type { Section } from '../../config/types';
+import { site } from '../../config/active-client';
+import { telHref } from '../../lib/format';
+import Icon from '../common/Icon.astro';
+
+interface Props {
+  section: Section;
+}
+
+const { section } = Astro.props;
+const background = section.background ?? 'brand';
+const inverse = background === 'brand' || background === 'dark';
+
+const backgroundClass =
+  background === 'muted'
+    ? 'bg-muted'
+    : background === 'dark'
+      ? 'bg-secondary text-on-secondary'
+      : background === 'default'
+        ? 'bg-surface'
+        : 'bg-primary text-on-primary';
+
+const cta = section.cta ?? site.cta;
+---
+
+<section
+  id={section.id ?? 'cta'}
+  data-bg={background}
+  class={`relative overflow-hidden border-y border-line ${backgroundClass}`}
+>
+  <div class="container-page relative py-16 text-center sm:py-20">
+    <h2 class="heading-2 mx-auto max-w-3xl">{section.title ?? 'Ready to get started?'}</h2>
+    {section.description && (
+      <p class="lede mx-auto mt-4 max-w-2xl">{section.description}</p>
+    )}
+
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <a href={cta.href} class={`btn btn-lg ${inverse ? 'btn-accent' : 'btn-primary'}`}>
+        {cta.label}
+        <Icon name="arrow-right" class="h-4 w-4" />
+      </a>
+      <a
+        href={telHref(site.business.phone)}
+        class={`btn btn-lg ${inverse ? 'border border-current/40 bg-transparent text-inherit hover:bg-white/10' : 'btn-outline'}`}
+      >
+        <Icon name="phone" class="h-4 w-4" />
+        {site.business.phone}
+      </a>
+    </div>
+  </div>
+</section>

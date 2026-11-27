@@ -1,0 +1,194 @@
+Release note — v0.1
+===================
+
+Project : Cloudflare Static Page Builder
+Date    : 2026-11-27
+Stack   : Astro 4.16 + Tailwind 3 → Cloudflare Pages (one Pages Function)
+
+Included in v0.1
+----------------
+- Core engine: BaseLayout with CSS-variable theming, SEOHead (JSON-LD
+  LocalBusiness / WebSite / BreadcrumbList), ContactForm, Navbar, Footer, Icon.
+- Pages Function `functions/api/contact.ts`: validation, honeypot, Turnstile,
+  Resend → MailChannels delivery, no-JS 303 fallback.
+- 19 feature modules rendered through a single SectionRenderer.
+- 7 category presets (restaurant, lawyer, dentist, accountant, marketing,
+  retail, consulting) with distinct palettes, copy, and section layouts.
+- Full placeholder asset library: 86 files in public/assets/library/<category>/
+  plus shared placeholders; PDFs are valid, parseable files.
+- Scripts: `validate:presets`, `assets:placeholders`, `ci`.
+- Lighthouse 100/100/100/100 on home + contact for all 7 categories.
+- Docs: README.md, ONBOARDING.md.
+
+
+How to switch the active category ("flip")
+------------------------------------------
+
+One line in `src/config/active-client.ts` — line 19:
+
+    // Switch category here:
+    export const site: SiteConfig = presets.restaurant;
+
+Change `presets.restaurant` to any of the seven keys:
+
+    presets.restaurant   // Ember & Oak
+    presets.lawyer       // Whitmore & Hale LLP
+    presets.dentist      // Northside Dental Studio
+    presets.accountant   // Ledger & Co.
+    presets.marketing    // Momentum Studio
+    presets.retail       // Fern & Field
+    presets.consulting   // Northwind Advisory
+
+The keys are typed, so a typo is a compile error and the editor autocompletes
+them.
+
+Workflow
+~~~~~~~~
+
+    npm run dev          # leave this running
+    # edit line 19, save → Astro hot-reloads the page
+    # (if it doesn't, Ctrl-C and rerun npm run dev)
+
+To check a specific one in a production build:
+
+    npm run ci           # type-check + validate + build
+    npm run preview
+
+That's it — theme colours, fonts, nav, copy, images, schema type and form
+subjects all follow the preset.
+
+Notes
+~~~~~
+- Don't commit a flip to a client's branch; the active preset is the client.
+  For a real client, copy a preset to `presets/<client>.ts` and point line 19
+  at that (see ONBOARDING.md §2.2).
+- Astro's dev server does not run Pages Functions; the contact form only works
+  under `npm run cf:dev` (after `npm run build`).
+
+
+How to deploy to Cloudflare
+---------------------------
+
+Two routes. This project is not logged in to Cloudflare yet
+(`wrangler whoami` → "not authenticated"), so both start with
+`npx wrangler login`.
+
+    | Path                   | Best for                   | Functions (/api/contact)      |
+    |------------------------|----------------------------|-------------------------------|
+    | A. Wrangler upload     | fastest, no Git needed     | bundled from functions/       |
+    | B. Git integration     | client sites, PR previews  | built by Cloudflare           |
+    | Dashboard drag-and-drop| —                          | NOT deployed (form would 404) |
+
+
+A. Direct upload (fastest)
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+    npx wrangler login                     # opens browser, authorise once
+    npx wrangler pages project create acme-site --production-branch main
+    npm run build
+    npx wrangler pages deploy ./dist --project-name acme-site --branch main
+
+Expected: a `.pages.dev` URL, e.g. https://acme-site.pages.dev
+
+Once the name is fixed, make it repeatable — edit `package.json`:
+
+    "deploy": "npm run build && wrangler pages deploy ./dist --project-name acme-site --branch main"
+
+then `npm run deploy` is all you need on later pushes.
+
+`wrangler pages deploy` picks up `functions/` from the project root
+automatically — that is why the contact form works without extra steps.
+Confirm after deploy:
+
+    Invoke-WebRequest https://acme-site.pages.dev/api/contact -UseBasicParsing
+    # 405 Method Not Allowed  ← function is live
+
+A 404 there means the function did not ship.
+
+
+B. Git integration (recommended for real clients)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+This folder is not a Git repo yet:
+
+    git init
+    git add .
+    git commit -m "Initial site"
+    # create an empty GitHub repo, then:
+    git remote add origin https://github.com/you/acme-site.git
+    git push -u origin main
+
+Then in the Cloudflare dashboard: Workers & Pages → Create → Pages →
+Connect to Git → pick the repo, and set:
+
+    Framework preset        : Astro
+    Build command           : npm run build
+    Build output directory  : dist
+    Root directory          : leave blank
+
+Every push to `main` deploys production; other branches/PRs get preview URLs.
+`.gitignore` already excludes `dist/` and `node_modules/`.
+
+
+Environment variables (required either way)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Pages project → Settings → Environment variables → Production
+(add the same to Preview):
+
+    CONTACT_TO_EMAIL       owner@client.com                      (plain)
+    CONTACT_FROM_EMAIL     Site <hello@client.com>               (plain; domain
+                                                                 verified in Resend)
+    RESEND_API_KEY         re_…                                  (encrypt)
+    TURNSTILE_SECRET_KEY   0x…                                   (encrypt; only if
+                                                                 using Turnstile)
+    SITE_URL               https://www.client.com                (plain; build-time)
+
+Without `RESEND_API_KEY` the site still works, but the form reports success and
+the enquiry only appears in the Worker logs — the classic "form works, no
+email" trap.
+
+CLI alternative for secrets:
+
+    npx wrangler pages secret put RESEND_API_KEY --project-name acme-site
+
+
+Custom domain + Turnstile
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. Pages → Custom domains → Set up a domain → www.client.com (or apex).
+   With the domain on Cloudflare DNS this is automatic; the TLS cert issues in
+   a minute or two.
+2. If Turnstile is enabled, add the production hostname to the Turnstile widget
+   (Siteverify fails otherwise), and put the matching site key in the config at
+   `forms.turnstileSiteKey`.
+3. Set `SITE_URL` to the final domain so canonical/OG tags and JSON-LD point at
+   it, then redeploy.
+
+
+Post-deploy checklist
+~~~~~~~~~~~~~~~~~~~~~
+
+    # function deployed?
+    Invoke-WebRequest https://acme-site.pages.dev/api/contact -UseBasicParsing
+    # expect 405
+
+    # headers applied?
+    (Invoke-WebRequest https://acme-site.pages.dev -UseBasicParsing).Headers['x-content-type-options']
+    # expect nosniff
+
+    # then, in a browser:
+    #   / , /about , /services , /contact , /some-made-up-url  → custom 404
+    #   submit the form once and confirm the email arrives
+    #   view-source: check <title>, canonical, og:image, JSON-LD
+
+Also worth knowing
+~~~~~~~~~~~~~~~~~~
+
+- Build failures on Cloudflare: set `NODE_VERSION=20` in the build variables if
+  its default Node rejects the `engines` field.
+- Preview deployments use the same `functions/` and preview env vars — test the
+  form there before pointing the domain.
+- No Git? Path A is fully sufficient; the only loss is per-branch previews.
+- `public/_headers` (security + caching) is uploaded as part of `dist`, no extra
+  config.

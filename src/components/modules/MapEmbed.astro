@@ -1,0 +1,66 @@
+---
+import type { Section } from '../../config/types';
+import { site } from '../../config/active-client';
+import { addressLines, mapsHref } from '../../lib/format';
+import SectionShell from '../common/SectionShell.astro';
+import Icon from '../common/Icon.astro';
+
+interface Props {
+  section: Section;
+}
+
+const { section } = Astro.props;
+const { business } = site;
+---
+
+<SectionShell {section}>
+  {
+    business.mapEmbedUrl ? (
+      <div class="overflow-hidden rounded-brand border border-line bg-muted shadow-soft">
+        <iframe
+          src={business.mapEmbedUrl}
+          title={`Map showing the location of ${business.name}`}
+          class="aspect-[16/10] w-full border-0 sm:aspect-[16/7]"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        />
+      </div>
+    ) : (
+      <div class="card flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-start gap-3">
+          <span class="icon-badge" aria-hidden="true">
+            <Icon name="pin" class="h-5 w-5" />
+          </span>
+          <div>
+            <h3 class="text-base font-semibold">{business.name}</h3>
+            <p class="mt-1 text-sm text-ink/70">
+              {addressLines(business.address).join(', ')}
+            </p>
+          </div>
+        </div>
+        <a
+          href={mapsHref(business.address)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-outline btn-sm shrink-0"
+        >
+          Open in maps
+          <Icon name="external" class="h-4 w-4" />
+        </a>
+      </div>
+    )
+  }
+
+  <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-sm text-ink/70">
+    <p>{addressLines(business.address).join(', ')}</p>
+    <a
+      href={mapsHref(business.address)}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-1.5 font-semibold text-primary"
+    >
+      Get directions
+      <Icon name="arrow-right" class="h-4 w-4" />
+    </a>
+  </div>
+</SectionShell>

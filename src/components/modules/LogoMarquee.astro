@@ -1,0 +1,49 @@
+---
+import type { Section } from '../../config/types';
+import { site } from '../../config/active-client';
+import { asset } from '../../lib/format';
+import SectionShell from '../common/SectionShell.astro';
+
+interface Props {
+  section: Section;
+}
+
+const { section } = Astro.props;
+const logos = section.logos ?? site.logos ?? [];
+---
+
+{
+  logos.length > 0 && (
+    <SectionShell {section}>
+      <div class="marquee-mask overflow-hidden py-2">
+        <ul class="flex w-max animate-marquee items-center gap-12 hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-8">
+          {[...logos, ...logos].map((logo, index) => (
+            <li
+              class="flex shrink-0 items-center justify-center"
+              aria-hidden={index >= logos.length ? 'true' : undefined}
+            >
+              {logo.image ? (
+                <img
+                  src={asset(logo.image)}
+                  alt={index >= logos.length ? '' : logo.name}
+                  width="160"
+                  height="48"
+                  class="h-9 w-auto max-w-[9rem] object-contain opacity-60 grayscale"
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <span class="whitespace-nowrap font-heading text-lg font-semibold text-ink/65">
+                  {logo.name}
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p class="mt-4 text-center text-xs text-ink/65">
+        Trusted by teams and clients across the region
+      </p>
+    </SectionShell>
+  )
+}

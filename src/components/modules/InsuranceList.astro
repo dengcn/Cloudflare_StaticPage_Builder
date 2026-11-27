@@ -1,0 +1,51 @@
+---
+import type { Section } from '../../config/types';
+import { site } from '../../config/active-client';
+import { telHref } from '../../lib/format';
+import SectionShell from '../common/SectionShell.astro';
+import Icon from '../common/Icon.astro';
+
+interface Props {
+  section: Section;
+}
+
+const { section } = Astro.props;
+const providers = section.insurance ?? site.insurance ?? [];
+---
+
+{
+  providers.length > 0 && (
+    <SectionShell {section}>
+      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {providers.map((provider) => (
+          <li class="flex items-start gap-3 rounded-brand border border-line bg-card px-4 py-3.5">
+            <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+            <div>
+              <p class="text-sm font-semibold">{provider.name}</p>
+              {provider.note && <p class="mt-0.5 text-xs text-ink/70">{provider.note}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-8 flex flex-col gap-4 rounded-brand border border-line bg-muted p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-start gap-3">
+          <span class="icon-badge" aria-hidden="true">
+            <Icon name="shield" class="h-5 w-5" />
+          </span>
+          <div>
+            <h3 class="text-base font-semibold">Don’t see your plan?</h3>
+            <p class="mt-1 text-sm text-ink/70">
+              We work with most major providers. Call us and we’ll confirm your coverage before
+              your first visit.
+            </p>
+          </div>
+        </div>
+        <a href={telHref(site.business.phone)} class="btn btn-primary shrink-0">
+          <Icon name="phone" class="h-4 w-4" />
+          {site.business.phone}
+        </a>
+      </div>
+    </SectionShell>
+  )
+}

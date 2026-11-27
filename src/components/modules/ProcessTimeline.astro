@@ -1,0 +1,53 @@
+---
+import type { Section } from '../../config/types';
+import { site } from '../../config/active-client';
+import SectionShell from '../common/SectionShell.astro';
+import Icon from '../common/Icon.astro';
+
+interface Props {
+  section: Section;
+}
+
+const { section } = Astro.props;
+const steps = site.process ?? [];
+---
+
+{
+  steps.length > 0 && (
+    <SectionShell {section}>
+      <ol class="max-w-3xl">
+        {steps.map((step, index) => (
+          <li class="grid grid-cols-[auto_1fr] gap-5">
+            <div class="flex flex-col items-center">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary font-heading text-sm font-semibold text-on-primary">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              {index < steps.length - 1 && <span class="mt-2 w-px flex-1 bg-line" aria-hidden="true" />}
+            </div>
+
+            <div class={index < steps.length - 1 ? 'pb-10' : ''}>
+              <div class="flex flex-wrap items-center gap-3">
+                <h3 class="text-lg font-semibold">{step.title}</h3>
+                {step.duration && (
+                  <span class="rounded-full border border-line bg-card px-2.5 py-0.5 text-xs font-medium text-ink/70">
+                    {step.duration}
+                  </span>
+                )}
+              </div>
+              <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink/70">{step.description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      {section.cta && (
+        <div class="mt-4">
+          <a href={section.cta.href} class="btn btn-primary">
+            {section.cta.label}
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+        </div>
+      )}
+    </SectionShell>
+  )
+}

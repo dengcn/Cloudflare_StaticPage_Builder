@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="About image placeholder for Momentum Studio">
+  <rect width="1200" height="900" fill="#f7f3ff"/>
+  <rect x="120" y="398.3710439596325" width="250" height="242" rx="10" fill="#6d28d9" fill-opacity="0.06"/>
+  <rect x="450" y="413.6187505722046" width="250" height="226" rx="10" fill="#6d28d9" fill-opacity="0.09"/>
+  <rect x="780" y="362.4680421035737" width="250" height="278" rx="10" fill="#6d28d9" fill-opacity="0.12"/>
+  <g fill="none" stroke="#6d28d9" stroke-opacity="0.28" stroke-width="3">
+    <circle cx="600" cy="300" r="150"/>
+    <path d="M450 300h300M600 150v300"/>
+  </g>
+  <text x="600" y="800" font-family="system-ui, sans-serif" font-size="26" fill="#6d28d9" fill-opacity="0.6" text-anchor="middle">About image placeholder · 1200 × 900</text>
+</svg>

@@ -1,0 +1,274 @@
+---
+import { site } from '../../config/active-client';
+import { telHref } from '../../lib/format';
+import Icon from './Icon.astro';
+
+interface Props {
+  id?: string;
+  title?: string;
+  description?: string;
+  class?: string;
+}
+
+const {
+  id = 'contact-form',
+  title = site.forms.title,
+  description = site.forms.description,
+  class: className = '',
+} = Astro.props;
+
+const { forms, business } = site;
+const statusId = `${id}-status`;
+const successId = `${id}-success`;
+const hintId = `${id}-message-hint`;
+---
+
+<div data-contact-root class={`card ${className}`.trim()}>
+  <div id={successId} hidden tabindex="-1" class="focus:outline-none">
+    <div class="flex items-start gap-4">
+      <span class="icon-badge" aria-hidden="true">
+        <Icon name="check" class="h-6 w-6" />
+      </span>
+      <div>
+        <h3 class="heading-3">Message sent</h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink/70">
+          {forms.successMessage ?? 'Thank you — we’ll be in touch shortly.'}
+        </p>
+        <p class="mt-4 text-sm text-ink/70">
+          Need us sooner? Call
+          <a href={telHref(business.phone)} class="link">{business.phone}</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <form
+    id={id}
+    data-contact-form
+    action="/api/contact"
+    method="post"
+    class="space-y-5"
+    data-success-target={successId}
+    data-status-target={statusId}
+  >
+    <div>
+      {title && <h3 class="heading-3">{title}</h3>}
+      {description && <p class="mt-2 text-sm leading-relaxed text-ink/70">{description}</p>}
+    </div>
+
+    <!-- Honeypot: visually hidden from people, ignored by assistive tech. -->
+    <div class="absolute left-[-9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
+      <label for={`${id}-website`}>Website (leave this field empty)</label>
+      <input
+        id={`${id}-website`}
+        type="text"
+        name="website"
+        tabindex="-1"
+        autocomplete="off"
+        value=""
+      />
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label class="field-label" for={`${id}-name`}>
+          Name <span class="text-primary" aria-hidden="true">*</span>
+        </label>
+        <input
+          class="field-input"
+          id={`${id}-name`}
+          name="name"
+          type="text"
+          autocomplete="name"
+          required
+          maxlength="100"
+          placeholder="Jane Smith"
+        />
+      </div>
+
+      <div>
+        <label class="field-label" for={`${id}-email`}>
+          Email <span class="text-primary" aria-hidden="true">*</span>
+        </label>
+        <input
+          class="field-input"
+          id={`${id}-email`}
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+          maxlength="200"
+          placeholder="jane@example.com"
+        />
+      </div>
+
+      <div>
+        <label class="field-label" for={`${id}-phone`}>Phone</label>
+        <input
+          class="field-input"
+          id={`${id}-phone`}
+          name="phone"
+          type="tel"
+          autocomplete="tel"
+          inputmode="tel"
+          maxlength="40"
+          placeholder="(555) 555-0123"
+        />
+      </div>
+
+      <div>
+        <label class="field-label" for={`${id}-subject`}>
+          Service / subject <span class="text-primary" aria-hidden="true">*</span>
+        </label>
+        <select class="field-select" id={`${id}-subject`} name="subject" required>
+          <option value="" selected disabled>Please choose…</option>
+          {forms.subjects.map((subject) => <option value={subject}>{subject}</option>)}
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label class="field-label" for={`${id}-message`}>
+        Message <span class="text-primary" aria-hidden="true">*</span>
+      </label>
+      <textarea
+        class="field-textarea min-h-[9rem] resize-y"
+        id={`${id}-message`}
+        name="message"
+        required
+        minlength="10"
+        maxlength="2000"
+        rows="5"
+        aria-describedby={hintId}
+        placeholder="Tell us how we can help…"
+      ></textarea>
+      <p class="field-hint" id={hintId}>A few sentences is plenty. Please don’t include sensitive information.</p>
+    </div>
+
+    {
+      forms.turnstileSiteKey && (
+        <div>
+          <div
+            class="cf-turnstile"
+            data-sitekey={forms.turnstileSiteKey}
+            data-theme="light"
+            data-action="contact"
+          />
+          <script
+            is:inline
+            src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+            async
+            defer
+          />
+        </div>
+      )
+    }
+
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-xs leading-relaxed text-ink/70 sm:max-w-xs">
+        {forms.privacyNote ?? 'We only use your details to respond to this enquiry.'}
+      </p>
+      <button type="submit" class="btn btn-primary btn-lg w-full sm:w-auto">
+        {forms.submitLabel ?? 'Send message'}
+        <Icon name="arrow-right" class="h-4 w-4" />
+      </button>
+    </div>
+
+    <p
+      id={statusId}
+      role="status"
+      aria-live="polite"
+      class="min-h-[1.25rem] text-sm font-medium text-ink/70"
+    ></p>
+  </form>
+</div>
+
+<script is:inline>
+  (() => {
+    // This inline script ships once per <ContactForm> instance, so every form on
+    // the page is collected and each is bound exactly once.
+    const forms = document.querySelectorAll('[data-contact-form]');
+
+    forms.forEach((form) => {
+      if (form.dataset.bound === 'true') return;
+      form.dataset.bound = 'true';
+
+      const root = form.closest('[data-contact-root]') ?? document;
+      const status = root.querySelector(`#${form.dataset.statusTarget}`);
+      const success = root.querySelector(`#${form.dataset.successTarget}`);
+      const submit = form.querySelector('button[type="submit"]');
+      const submitLabel = submit ? submit.innerHTML : '';
+
+      const showSuccess = () => {
+        form.hidden = true;
+        if (success) {
+          success.hidden = false;
+          success.focus();
+        }
+      };
+
+      // Native (no-JS) fallback lands back on this page with ?sent=1.
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('sent') === '1') {
+        showSuccess();
+        history.replaceState({}, '', `${window.location.pathname}#${form.id}`);
+      } else if (params.get('error') === '1' && status) {
+        status.textContent = 'We could not send your message. Please call us instead.';
+        status.classList.add('text-red-700');
+      }
+
+      form.addEventListener('submit', async (event) => {
+        if (!form.checkValidity()) {
+          // Let the browser show native validation messages.
+          return;
+        }
+        event.preventDefault();
+
+        if (status) {
+          status.textContent = 'Sending…';
+          status.classList.remove('text-red-700');
+        }
+        if (submit) {
+          submit.disabled = true;
+          submit.textContent = 'Sending…';
+        }
+
+        try {
+          const response = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' },
+          });
+
+          let data = {};
+          try {
+            data = await response.json();
+          } catch {
+            /* non-JSON response */
+          }
+
+          if (!response.ok) {
+            throw new Error(
+              data.error || 'We could not send your message. Please try again or call us.',
+            );
+          }
+
+          showSuccess();
+          form.reset();
+          if (window.turnstile) window.turnstile.reset();
+        } catch (error) {
+          if (status) {
+            status.textContent =
+              error instanceof Error ? error.message : 'Something went wrong. Please try again.';
+            status.classList.add('text-red-700');
+          }
+        } finally {
+          if (submit) {
+            submit.disabled = false;
+            submit.innerHTML = submitLabel;
+          }
+        }
+      });
+    });
+  })();
+</script>

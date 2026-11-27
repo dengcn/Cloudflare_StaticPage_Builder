@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Hero image placeholder for Ledger &amp; Co.">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14532d"/>
+      <stop offset="1" stop-color="#ca8a04"/>
+    </linearGradient></defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <circle cx="189" cy="359" r="208" fill="#ffffff" fill-opacity="0.079"/>
+  <circle cx="449" cy="603" r="144" fill="#ffffff" fill-opacity="0.065"/>
+  <circle cx="697" cy="377" r="199" fill="#ffffff" fill-opacity="0.050"/>
+  <circle cx="874" cy="316" r="148" fill="#ffffff" fill-opacity="0.081"/>
+  <circle cx="1121" cy="281" r="91" fill="#ffffff" fill-opacity="0.091"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="3">
+    <rect x="360" y="300" width="480" height="330" rx="18"/>
+    <circle cx="470" cy="410" r="34"/>
+    <path d="M400 590l110-120 90 92 70-58 120 116"/>
+  </g>
+  <text x="600" y="742" font-family="Georgia, 'Times New Roman', serif" font-size="42" fill="#ffffff" fill-opacity="0.92" text-anchor="middle">Ledger &amp; Co.</text>
+  <text x="600" y="786" font-family="system-ui, sans-serif" font-size="22" fill="#ffffff" fill-opacity="0.66" text-anchor="middle">Hero image placeholder · 1200 × 900</text>
+</svg>

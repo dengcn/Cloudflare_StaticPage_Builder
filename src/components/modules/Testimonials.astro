@@ -1,0 +1,51 @@
+---
+import type { Section } from '../../config/types';
+import { site } from '../../config/active-client';
+import SectionShell from '../common/SectionShell.astro';
+import Icon from '../common/Icon.astro';
+
+interface Props {
+  section: Section;
+}
+
+const { section } = Astro.props;
+const testimonials = section.testimonials ?? site.testimonials ?? [];
+
+const gridClass =
+  testimonials.length === 1
+    ? 'mx-auto grid max-w-xl gap-6'
+    : testimonials.length === 2
+      ? 'mx-auto grid gap-6 sm:max-w-3xl sm:grid-cols-2'
+      : 'grid gap-6 sm:grid-cols-2 lg:grid-cols-3';
+---
+
+{
+  testimonials.length > 0 && (
+    <SectionShell {section}>
+      <ul class={gridClass}>
+        {testimonials.map((testimonial) => {
+          const rating = testimonial.rating ?? 5;
+          return (
+            <li class="card flex flex-col">
+              <div class="flex items-center gap-1" aria-label={`${rating} out of 5 stars`}>
+                {Array.from({ length: rating }).map(() => (
+                  <Icon name="star" class="h-4 w-4 text-accent" />
+                ))}
+                <span class="sr-only">{rating} out of 5 stars</span>
+              </div>
+
+              <blockquote class="mt-4 flex-1">
+                <p class="text-base leading-relaxed text-ink/80">“{testimonial.quote}”</p>
+              </blockquote>
+
+              <footer class="mt-5 border-t border-line pt-4 text-sm">
+                <p class="font-semibold">{testimonial.author}</p>
+                {testimonial.role && <p class="text-ink/70">{testimonial.role}</p>}
+              </footer>
+            </li>
+          );
+        })}
+      </ul>
+    </SectionShell>
+  )
+}

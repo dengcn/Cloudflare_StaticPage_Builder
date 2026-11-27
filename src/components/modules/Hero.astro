@@ -1,0 +1,136 @@
+---
+import type { Section } from '../../config/types';
+import { site } from '../../config/active-client';
+import { asset, daysLabel, telHref } from '../../lib/format';
+import Icon from '../common/Icon.astro';
+
+interface Props {
+  section: Section;
+}
+
+const { section } = Astro.props;
+const { business } = site;
+
+const primaryCta = section.cta ?? site.cta;
+const secondaryCta = section.secondaryCta;
+
+const openDays = [
+  ...new Set((business.hours ?? []).filter((entry) => !entry.closed).flatMap((entry) => entry.days)),
+];
+const openSummary = openDays.length ? daysLabel(openDays) : null;
+---
+
+<section
+  id={section.id ?? 'hero'}
+  class="relative overflow-hidden border-b border-line"
+  style="background-image: radial-gradient(55% 55% at 85% 0%, rgb(var(--color-primary) / 0.09), transparent 70%), radial-gradient(40% 40% at 0% 100%, rgb(var(--color-accent) / 0.08), transparent 70%)"
+>
+  <div class="container-page grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
+    <div>
+      {
+        section.eyebrow && (
+          <p class="inline-flex items-center gap-2 rounded-full border border-line bg-card px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-ink/70">
+            <Icon name="pin" class="h-3.5 w-3.5 text-primary" />
+            {section.eyebrow}
+          </p>
+        )
+      }
+
+      <h1 class="heading-xl mt-5 max-w-2xl">
+        {section.title ?? business.tagline}
+      </h1>
+
+      {
+        section.description && (
+          <p class="lede mt-6 max-w-xl">{section.description}</p>
+        )
+      }
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={primaryCta.href} class="btn btn-primary btn-lg">
+          {primaryCta.label}
+          <Icon name="arrow-right" class="h-4 w-4" />
+        </a>
+        {
+          secondaryCta && (
+            <a href={secondaryCta.href} class="btn btn-outline btn-lg">
+              {secondaryCta.label}
+            </a>
+          )
+        }
+      </div>
+
+      <dl class="mt-10 grid gap-5 border-t border-line pt-6 sm:grid-cols-3">
+        <div>
+          <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-ink/70">Call</dt>
+          <dd class="mt-1 text-sm font-medium">
+            <a href={telHref(business.phone)} class="transition-colors hover:text-primary">
+              {business.phone}
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-ink/70">Find us</dt>
+          <dd class="mt-1 text-sm font-medium">
+            {business.address.city}, {business.address.region}
+          </dd>
+        </div>
+        <div>
+          <dt class="text-xs font-semibold uppercase tracking-[0.14em] text-ink/70">Hours</dt>
+          <dd class="mt-1 text-sm font-medium">{openSummary ?? 'By appointment'}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="relative">
+      <div class="absolute inset-0 -z-10 translate-x-3 translate-y-3 rounded-brand bg-primary/10" aria-hidden="true"></div>
+      {
+        section.image ? (
+          <img
+            src={asset(section.image)}
+            alt={`${business.name} — ${business.tagline}`}
+            width="1200"
+            height="900"
+            class="aspect-[4/3] w-full rounded-brand border border-line object-cover shadow-soft"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        ) : (
+          <div class="flex aspect-[4/3] w-full items-center justify-center rounded-brand border border-line bg-muted">
+            <span class="font-heading text-6xl font-semibold text-primary/30" aria-hidden="true">
+              {business.name.charAt(0)}
+            </span>
+          </div>
+        )
+      }
+
+      <div class="absolute -bottom-6 left-5 hidden items-center gap-3 rounded-brand border border-line bg-card px-4 py-3 shadow-soft sm:flex">
+        <span class="icon-badge" aria-hidden="true">
+          <Icon name="calendar" class="h-5 w-5" />
+        </span>
+        <div class="text-sm">
+          <p class="font-semibold">{primaryCta.label}</p>
+          <a href={telHref(business.phone)} class="text-ink/65 transition-colors hover:text-primary">
+            {business.phone}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {
+    business.emergencyPhone && (
+      <div class="border-t border-line bg-accent/15">
+        <div class="container-page flex flex-wrap items-center gap-x-2 gap-y-1 py-3 text-sm">
+          <Icon name="phone" class="h-4 w-4 text-primary" />
+          <span class="font-semibold">Need urgent help?</span>
+          <span class="text-ink/70">Call our emergency line at</span>
+          <a href={telHref(business.emergencyPhone)} class="font-semibold text-primary underline underline-offset-4">
+            {business.emergencyPhone}
+          </a>
+        </div>
+      </div>
+    )
+  }
+</section>

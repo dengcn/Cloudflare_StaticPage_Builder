@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionRenderer from '../components/common/SectionRenderer.astro';
+import { site } from '../config/active-client';
+---
+
+<BaseLayout>
+  <SectionRenderer sections={site.home.sections} />
+</BaseLayout>

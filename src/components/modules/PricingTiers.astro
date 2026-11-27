@@ -1,0 +1,74 @@
+---
+import type { Section } from '../../config/types';
+import { site } from '../../config/active-client';
+import SectionShell from '../common/SectionShell.astro';
+import Icon from '../common/Icon.astro';
+
+interface Props {
+  section: Section;
+}
+
+const { section } = Astro.props;
+const allTiers = site.pricing ?? [];
+const tiers = section.limit ? allTiers.slice(0, section.limit) : allTiers;
+const fallbackCta = section.cta ?? site.cta;
+
+// Keep short tier lists centred instead of leaving a hole on the right.
+const gridClass =
+  tiers.length === 1
+    ? 'mx-auto grid max-w-md gap-6'
+    : tiers.length === 2
+      ? 'mx-auto grid gap-6 sm:max-w-3xl sm:grid-cols-2'
+      : 'grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3';
+---
+
+{
+  tiers.length > 0 && (
+    <SectionShell {section}>
+      <ul class={gridClass}>
+        {tiers.map((tier) => {
+          const cta = tier.cta ?? fallbackCta;
+          return (
+            <li
+              class={`relative flex flex-col rounded-brand border bg-card p-6 shadow-soft ${
+                tier.highlighted ? 'border-2 border-primary' : 'border-line'
+              }`}
+            >
+              {tier.highlighted && (
+                <span class="absolute -top-3 left-6 rounded-full bg-primary px-3 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-on-primary">
+                  Most popular
+                </span>
+              )}
+
+              <h3 class="text-lg font-semibold">{tier.name}</h3>
+              {tier.description && (
+                <p class="mt-1.5 text-sm leading-relaxed text-ink/70">{tier.description}</p>
+              )}
+
+              <p class="mt-5 flex items-baseline gap-1">
+                <span class="font-heading text-4xl font-semibold">{tier.price}</span>
+                {tier.period && <span class="text-sm text-ink/70">/ {tier.period}</span>}
+              </p>
+
+              <ul class="mt-6 flex-1 space-y-2.5 border-t border-line pt-5 text-sm">
+                {tier.features.map((feature) => (
+                  <li class="flex items-start gap-2.5">
+                    <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                    <span class="text-ink/75">{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <a
+                href={cta.href}
+                class={`btn mt-7 w-full ${tier.highlighted ? 'btn-primary' : 'btn-outline'}`}
+              >
+                {cta.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </SectionShell>
+  )
+}

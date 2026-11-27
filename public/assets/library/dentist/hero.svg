@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Hero image placeholder for Northside Dental">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#0ea5e9"/>
+    </linearGradient></defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <circle cx="180" cy="589" r="178" fill="#ffffff" fill-opacity="0.090"/>
+  <circle cx="453" cy="381" r="92" fill="#ffffff" fill-opacity="0.085"/>
+  <circle cx="694" cy="484" r="195" fill="#ffffff" fill-opacity="0.086"/>
+  <circle cx="932" cy="324" r="95" fill="#ffffff" fill-opacity="0.100"/>
+  <circle cx="1156" cy="500" r="105" fill="#ffffff" fill-opacity="0.088"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="3">
+    <rect x="360" y="300" width="480" height="330" rx="18"/>
+    <circle cx="470" cy="410" r="34"/>
+    <path d="M400 590l110-120 90 92 70-58 120 116"/>
+  </g>
+  <text x="600" y="742" font-family="Georgia, 'Times New Roman', serif" font-size="42" fill="#ffffff" fill-opacity="0.92" text-anchor="middle">Northside Dental</text>
+  <text x="600" y="786" font-family="system-ui, sans-serif" font-size="22" fill="#ffffff" fill-opacity="0.66" text-anchor="middle">Hero image placeholder · 1200 × 900</text>
+</svg>

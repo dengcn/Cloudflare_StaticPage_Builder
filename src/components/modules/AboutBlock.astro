@@ -1,0 +1,75 @@
+---
+import type { Section } from '../../config/types';
+import { site } from '../../config/active-client';
+import { asset } from '../../lib/format';
+import SectionShell from '../common/SectionShell.astro';
+import Icon from '../common/Icon.astro';
+
+interface Props {
+  section: Section;
+}
+
+const { section } = Astro.props;
+const paragraphs = section.paragraphs ?? site.about.paragraphs;
+const values = section.values ?? site.about.values;
+const image = section.image ?? site.about.image;
+
+// Keep the heading outline sequential: the value cards are only h3 when the
+// section already provides a visible h2 title.
+const ValueHeading = section.title ? 'h3' : 'h2';
+const valueHeadingClass = section.title
+  ? 'mt-4 text-base font-semibold'
+  : 'mt-4 text-lg font-semibold';
+---
+
+<SectionShell {section}>
+  <div class="grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-14">
+    {
+      image && (
+        <div class={`relative ${section.reverse ? 'lg:order-2' : ''}`}>
+          <div class="absolute inset-0 -z-10 -translate-x-3 translate-y-3 rounded-brand bg-accent/15" aria-hidden="true" />
+          <img
+            src={asset(image)}
+            alt={`Inside ${site.business.name}`}
+            width="1200"
+            height="900"
+            class="aspect-[4/3] w-full rounded-brand border border-line object-cover shadow-soft"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      )
+    }
+
+    <div class={image ? '' : 'lg:col-span-2 lg:max-w-3xl'}>
+      <div class="prose-brand max-w-2xl text-base">
+        {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+
+      {
+        section.cta && (
+          <a href={section.cta.href} class="btn btn-outline mt-7">
+            {section.cta.label}
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+        )
+      }
+    </div>
+  </div>
+
+  {
+    values?.length ? (
+      <ul class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {values.map((value) => (
+          <li class="card-flat">
+            <span class="icon-badge" aria-hidden="true">
+              <Icon name={value.icon ?? 'sparkles'} class="h-5 w-5" />
+            </span>
+            <ValueHeading class={valueHeadingClass}>{value.title}</ValueHeading>
+            <p class="mt-2 text-sm leading-relaxed text-ink/70">{value.description}</p>
+          </li>
+        ))}
+      </ul>
+    ) : null
+  }
+</SectionShell>

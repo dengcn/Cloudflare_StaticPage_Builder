@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Sample image placeholder 3">
+  <defs><linearGradient id="w3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6ece0"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient></defs>
+  <rect width="1200" height="900" fill="url(#w3)"/>
+  <g>
+      <rect x="280" y="240" width="300" height="220" rx="18" fill="#9a3412" fill-opacity="0.14"/>
+      <rect x="610" y="240" width="300" height="220" rx="18" fill="#d97706" fill-opacity="0.3"/>
+      <rect x="280" y="485" width="300" height="220" rx="18" fill="#d97706" fill-opacity="0.22"/>
+      <rect x="610" y="485" width="300" height="220" rx="18" fill="#9a3412" fill-opacity="0.2"/>
+    </g>
+  <text x="600" y="800" font-family="system-ui, sans-serif" font-size="26" fill="#1c1917" fill-opacity="0.4" text-anchor="middle">Sample image 3 · 1200 × 900</text>
+</svg>

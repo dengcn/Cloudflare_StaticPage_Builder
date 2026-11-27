@@ -1,0 +1,100 @@
+---
+import type { Section } from '../../config/types';
+import { site } from '../../config/active-client';
+import {
+  addressLines,
+  daysLabel,
+  hoursLabel,
+  mailHref,
+  mapsHref,
+  telHref,
+} from '../../lib/format';
+import SectionShell from '../common/SectionShell.astro';
+import ContactForm from '../common/ContactForm.astro';
+import Icon from '../common/Icon.astro';
+
+interface Props {
+  section: Section;
+}
+
+const { section } = Astro.props;
+const { business } = site;
+const hours = business.hours ?? [];
+---
+
+<SectionShell {section}>
+  <div class="grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:items-start">
+    <ContactForm title="" description="" />
+
+    <aside class="space-y-6">
+      <div class="card">
+        <h3 class="text-base font-semibold">Contact details</h3>
+        <address class="mt-4 space-y-4 text-sm not-italic">
+          <div class="flex items-start gap-3">
+            <Icon name="pin" class="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+            <a
+              href={mapsHref(business.address)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-ink/75 hover:text-primary hover:underline"
+            >
+              {addressLines(business.address).map((line) => <span class="block">{line}</span>)}
+            </a>
+          </div>
+          <div class="flex items-center gap-3">
+            <Icon name="phone" class="h-4 w-4 shrink-0 text-primary" />
+            <a href={telHref(business.phone)} class="font-medium hover:text-primary hover:underline">
+              {business.phone}
+            </a>
+          </div>
+          <div class="flex items-center gap-3">
+            <Icon name="mail" class="h-4 w-4 shrink-0 text-primary" />
+            <a
+              href={mailHref(business.email)}
+              class="break-all hover:text-primary hover:underline"
+            >
+              {business.email}
+            </a>
+          </div>
+        </address>
+      </div>
+
+      {
+        hours.length > 0 && (
+          <div class="card">
+            <h3 class="flex items-center gap-2 text-base font-semibold">
+              <Icon name="clock" class="h-4 w-4 text-primary" />
+              Opening hours
+            </h3>
+            <dl class="mt-4 space-y-2 text-sm">
+              {hours.map((entry) => (
+                <div class="flex justify-between gap-4">
+                  <dt class="text-ink/65">{daysLabel(entry.days)}</dt>
+                  <dd class="text-right font-medium">{hoursLabel(entry)}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )
+      }
+
+      {
+        business.emergencyPhone && (
+          <div class="rounded-brand border border-accent/40 bg-accent/10 p-5">
+            <p class="flex items-center gap-2 text-sm font-semibold">
+              <Icon name="phone" class="h-4 w-4 text-primary" />
+              Emergency line
+            </p>
+            <a
+              href={telHref(business.emergencyPhone)}
+              class="mt-1 inline-block text-lg font-semibold text-primary underline underline-offset-4"
+            >
+              {business.emergencyPhone}
+            </a>
+            <p class="mt-1 text-xs text-ink/65">For urgent matters outside office hours.</p>
+          </div>
+        )
+      }
+    </aside>
+  </div>
+</SectionShell>

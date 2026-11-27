@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# After deploying, add your sitemap once @astrojs/sitemap is enabled:
+# Sitemap: https://www.example.com/sitemap-index.xml

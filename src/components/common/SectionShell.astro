@@ -1,0 +1,49 @@
+---
+import type { Section } from '../../config/types';
+
+interface Props {
+  section: Section;
+  class?: string;
+  containerClass?: string;
+  /** Extra classes for the heading block. */
+  headingClass?: string;
+}
+
+const {
+  section,
+  class: className = '',
+  containerClass = '',
+  headingClass = '',
+} = Astro.props;
+
+const background = section.background ?? 'default';
+const backgroundClass =
+  background === 'muted'
+    ? 'bg-muted'
+    : background === 'brand'
+      ? 'bg-primary text-on-primary'
+      : background === 'dark'
+        ? 'bg-secondary text-on-secondary'
+        : '';
+
+const hasHeading = Boolean(section.eyebrow || section.title || section.description);
+---
+
+<section
+  id={section.id ?? section.type}
+  data-bg={background}
+  class={`section ${backgroundClass} ${className}`.trim()}
+>
+  <div class={`container-page ${containerClass}`.trim()}>
+    {
+      hasHeading && (
+        <header class={`mb-10 max-w-3xl sm:mb-14 ${headingClass}`.trim()}>
+          {section.eyebrow && <p class="eyebrow">{section.eyebrow}</p>}
+          {section.title && <h2 class="heading-2">{section.title}</h2>}
+          {section.description && <p class="lede mt-4">{section.description}</p>}
+        </header>
+      )
+    }
+    <slot />
+  </div>
+</section>

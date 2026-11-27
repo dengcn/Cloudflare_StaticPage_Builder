@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Team portrait placeholder 3">
+  <rect width="800" height="1000" fill="#effaf8"/>
+  <circle cx="400" cy="380" r="150" fill="#0f766e" fill-opacity="0.28"/>
+  <path d="M150 1000c0-146 112-264 250-264s250 118 250 264z" fill="#0f766e" fill-opacity="0.28"/>
+  <circle cx="400" cy="380" r="150" fill="none" stroke="#0ea5e9" stroke-opacity="0.5" stroke-width="3"/>
+  <text x="400" y="920" font-family="system-ui, sans-serif" font-size="26" fill="#0b2b28" fill-opacity="0.45" text-anchor="middle">Portrait placeholder 3</text>
+</svg>

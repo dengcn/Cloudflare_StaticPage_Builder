@@ -1,0 +1,58 @@
+---
+import type { Section } from '../../config/types';
+
+import Hero from '../modules/Hero.astro';
+import AboutBlock from '../modules/AboutBlock.astro';
+import ServiceList from '../modules/ServiceList.astro';
+import MenuDisplay from '../modules/MenuDisplay.astro';
+import TeamGrid from '../modules/TeamGrid.astro';
+import Portfolio from '../modules/Portfolio.astro';
+import PricingTiers from '../modules/PricingTiers.astro';
+import ResourceList from '../modules/ResourceList.astro';
+import ProcessTimeline from '../modules/ProcessTimeline.astro';
+import StatsBar from '../modules/StatsBar.astro';
+import Testimonials from '../modules/Testimonials.astro';
+import LogoMarquee from '../modules/LogoMarquee.astro';
+import InsuranceList from '../modules/InsuranceList.astro';
+import IndustryList from '../modules/IndustryList.astro';
+import FaqList from '../modules/FaqList.astro';
+import HoursAndLocation from '../modules/HoursAndLocation.astro';
+import MapEmbed from '../modules/MapEmbed.astro';
+import CtaBand from '../modules/CtaBand.astro';
+import ContactBlock from '../modules/ContactBlock.astro';
+
+interface Props {
+  sections: Section[];
+}
+
+const { sections } = Astro.props;
+
+const registry: Record<string, any> = {
+  hero: Hero,
+  about: AboutBlock,
+  services: ServiceList,
+  menu: MenuDisplay,
+  team: TeamGrid,
+  portfolio: Portfolio,
+  pricing: PricingTiers,
+  resources: ResourceList,
+  process: ProcessTimeline,
+  stats: StatsBar,
+  testimonials: Testimonials,
+  logos: LogoMarquee,
+  insurance: InsuranceList,
+  industries: IndustryList,
+  faq: FaqList,
+  hours: HoursAndLocation,
+  map: MapEmbed,
+  cta: CtaBand,
+  contact: ContactBlock,
+};
+---
+
+{
+  sections.map((section) => {
+    const Component = registry[section.type];
+    return Component ? <Component section={section} /> : null;
+  })
+}

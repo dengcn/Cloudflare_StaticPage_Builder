@@ -1,0 +1,140 @@
+---
+import { site } from '../../config/active-client';
+import {
+  addressLines,
+  asset,
+  daysLabel,
+  hoursLabel,
+  mailHref,
+  mapsHref,
+  telHref,
+} from '../../lib/format';
+import Icon from './Icon.astro';
+
+const { business, nav } = site;
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line bg-muted">
+  <div class="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+    <div class="sm:col-span-2 lg:col-span-1">
+      <a href="/" class="flex items-center gap-3" aria-label={`${business.name} — home`}>
+        {
+          business.logo ? (
+            <img
+              src={asset(business.logo)}
+              alt={business.logoAlt ?? ''}
+              width="40"
+              height="40"
+              class="h-10 w-10 rounded-brand object-contain"
+              loading="lazy"
+              decoding="async"
+            />
+          ) : (
+            <span
+              class="flex h-10 w-10 items-center justify-center rounded-brand bg-primary font-heading text-base font-semibold text-on-primary"
+              aria-hidden="true"
+            >
+              {business.name.charAt(0)}
+            </span>
+          )
+        }
+        <span class="font-heading text-lg font-semibold">{business.name}</span>
+      </a>
+      <p class="mt-4 max-w-xs text-sm leading-relaxed text-ink/70">{business.tagline}</p>
+
+      {
+        business.social?.length ? (
+          <ul class="mt-5 flex flex-wrap gap-3" aria-label="Social media">
+            {business.social.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-card text-ink/70 transition-colors hover:text-ink"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Icon name={link.icon ?? 'globe'} class="h-4 w-4" />
+                  <span class="sr-only">{link.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : null
+      }
+    </div>
+
+    <nav aria-label="Footer navigation">
+      <h2 class="text-xs font-semibold uppercase tracking-[0.16em] text-ink/70">Explore</h2>
+      <ul class="mt-4 space-y-2.5">
+        {
+          nav.map((link) => (
+            <li>
+              <a href={link.href} class="footer-link">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+        <li><a href="/contact" class="footer-link">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="text-xs font-semibold uppercase tracking-[0.16em] text-ink/70">Contact</h2>
+      <address class="mt-4 space-y-3 text-sm not-italic text-ink/70">
+        <p class="flex gap-2.5">
+          <Icon name="pin" class="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+          <a
+            href={mapsHref(business.address)}
+            class="transition-colors hover:text-ink hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {addressLines(business.address).map((line) => <span class="block">{line}</span>)}
+          </a>
+        </p>
+        <p class="flex items-center gap-2.5">
+          <Icon name="phone" class="h-4 w-4 shrink-0 text-primary" />
+          <a href={telHref(business.phone)} class="transition-colors hover:text-ink hover:underline">
+            {business.phone}
+          </a>
+        </p>
+        <p class="flex items-center gap-2.5">
+          <Icon name="mail" class="h-4 w-4 shrink-0 text-primary" />
+          <a href={mailHref(business.email)} class="break-all transition-colors hover:text-ink hover:underline">
+            {business.email}
+          </a>
+        </p>
+      </address>
+    </div>
+
+    <div>
+      <h2 class="text-xs font-semibold uppercase tracking-[0.16em] text-ink/70">Hours</h2>
+      <dl class="mt-4 space-y-2 text-sm text-ink/70">
+        {
+          (business.hours ?? []).map((entry) => (
+            <div class="flex justify-between gap-4">
+              <dt>{daysLabel(entry.days)}</dt>
+              <dd class="text-right font-medium text-ink/80">{hoursLabel(entry)}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      {business.emergencyPhone && (
+        <p class="mt-4 text-sm font-semibold text-primary">
+          Emergency: <a href={telHref(business.emergencyPhone)} class="link">{business.emergencyPhone}</a>
+        </p>
+      )}
+    </div>
+  </div>
+
+  <div class="border-t border-line">
+    <div
+      class="container-page flex flex-col gap-2 py-6 text-xs text-ink/70 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>© {year} {business.legalName ?? business.name}. All rights reserved.</p>
+      {site.footerNote && <p class="max-w-xl sm:text-right">{site.footerNote}</p>}
+    </div>
+  </div>
+</footer>

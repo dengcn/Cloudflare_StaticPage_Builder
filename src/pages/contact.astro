@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/common/PageHeader.astro';
+import SectionRenderer from '../components/common/SectionRenderer.astro';
+import { site } from '../config/active-client';
+---
+
+<BaseLayout title={site.contactPage.title} description={site.contactPage.description}>
+  <PageHeader
+    eyebrow={site.contactPage.eyebrow}
+    title={site.contactPage.title}
+    description={site.contactPage.description}
+  />
+  <SectionRenderer sections={site.contactPage.sections} />
+</BaseLayout>

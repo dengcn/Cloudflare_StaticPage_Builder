@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Social share image placeholder">
+  <defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b0a16"/>
+      <stop offset="1" stop-color="#9d174d"/>
+    </linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#og)"/>
+  <path d="M64 36l14 14a4 4 0 0 1 0 5.6L58 75.6a4 4 0 0 1-5.6 0L38 61.2V36h13.2L64 36Z M47 47h.1" transform="translate(120 90) scale(1.5)" fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.85"/>
+  <text x="600" y="420" font-family="Georgia, 'Times New Roman', serif" font-size="62" fill="#ffffff" text-anchor="middle">Fern &amp; Field</text>
+  <text x="600" y="482" font-family="system-ui, sans-serif" font-size="26" fill="#ffffff" fill-opacity="0.72" text-anchor="middle">retail · placeholder share card</text>
+</svg>

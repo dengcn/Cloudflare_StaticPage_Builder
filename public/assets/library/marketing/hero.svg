@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Hero image placeholder for Momentum Studio">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6d28d9"/>
+      <stop offset="1" stop-color="#db2777"/>
+    </linearGradient></defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <circle cx="186" cy="436" r="158" fill="#ffffff" fill-opacity="0.099"/>
+  <circle cx="397" cy="402" r="167" fill="#ffffff" fill-opacity="0.072"/>
+  <circle cx="669" cy="539" r="198" fill="#ffffff" fill-opacity="0.079"/>
+  <circle cx="893" cy="572" r="130" fill="#ffffff" fill-opacity="0.071"/>
+  <circle cx="1133" cy="481" r="96" fill="#ffffff" fill-opacity="0.090"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="3">
+    <rect x="360" y="300" width="480" height="330" rx="18"/>
+    <circle cx="470" cy="410" r="34"/>
+    <path d="M400 590l110-120 90 92 70-58 120 116"/>
+  </g>
+  <text x="600" y="742" font-family="Georgia, 'Times New Roman', serif" font-size="42" fill="#ffffff" fill-opacity="0.92" text-anchor="middle">Momentum Studio</text>
+  <text x="600" y="786" font-family="system-ui, sans-serif" font-size="22" fill="#ffffff" fill-opacity="0.66" text-anchor="middle">Hero image placeholder · 1200 × 900</text>
+</svg>

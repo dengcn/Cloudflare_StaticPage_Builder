@@ -1,0 +1,65 @@
+---
+import '../styles/global.css';
+import SEOHead from '../components/common/SEOHead.astro';
+import Navbar from '../components/common/Navbar.astro';
+import Footer from '../components/common/Footer.astro';
+import { site } from '../config/active-client';
+import { hexToRgb, luminance, mixHex, readableOn } from '../lib/format';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const { title, description, image, noindex } = Astro.props;
+
+const { theme } = site;
+const isLight = luminance(theme.background) > 0.5;
+
+const muted = theme.muted ?? mixHex(theme.background, theme.foreground, isLight ? 0.05 : 0.1);
+const border = theme.border ?? mixHex(theme.background, theme.foreground, isLight ? 0.16 : 0.22);
+const card = isLight ? '#ffffff' : mixHex(theme.background, '#ffffff', 0.08);
+
+const themeStyle = [
+  `--color-primary: ${hexToRgb(theme.primary)}`,
+  `--color-secondary: ${hexToRgb(theme.secondary)}`,
+  `--color-accent: ${hexToRgb(theme.accent)}`,
+  `--color-background: ${hexToRgb(theme.background)}`,
+  `--color-foreground: ${hexToRgb(theme.foreground)}`,
+  `--color-muted: ${hexToRgb(muted)}`,
+  `--color-border: ${hexToRgb(border)}`,
+  `--color-card: ${hexToRgb(card)}`,
+  `--color-on-primary: ${hexToRgb(readableOn(theme.primary))}`,
+  `--color-on-secondary: ${hexToRgb(readableOn(theme.secondary))}`,
+  `--color-on-accent: ${hexToRgb(readableOn(theme.accent))}`,
+  `--font-heading: ${theme.headingFont}`,
+  `--font-body: ${theme.bodyFont}`,
+  `--radius-brand: ${theme.radius ?? '0.5rem'}`,
+].join('; ');
+---
+
+<!doctype html>
+<html lang="en" style={themeStyle}>
+  <head>
+    <SEOHead {title} {description} {image} {noindex} />
+    {
+      theme.fontUrl && (
+        <>
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+          <link rel="stylesheet" href={theme.fontUrl} />
+        </>
+      )
+    }
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <Navbar />
+    <main id="main" class="flex-1 focus:outline-none" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Northwind Advisory logo placeholder">
+  <rect width="96" height="96" rx="16" fill="#1e293b"/>
+  <circle cx="48" cy="48" r="32" fill="none" stroke="#0891b2" stroke-width="2" stroke-opacity="0.55"/>
+  <path d="M48 18a30 30 0 1 0 0 60 30 30 0 0 0 0-60Zm0 0v60M18 48h60M27 30c12 10 30 10 42 0M27 66c12-10 30-10 42 0" fill="none" stroke="#0891b2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

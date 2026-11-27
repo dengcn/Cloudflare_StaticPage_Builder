@@ -1,0 +1,21 @@
+# Copy this file to `.dev.vars` and fill in the values you need.
+# `.dev.vars` is git-ignored and used by `wrangler pages dev` / `astro dev`.
+#
+# Astro's dev server does not run Pages Functions automatically — use
+# `npm run cf:dev` (after `npm run build`) to test the contact form end to end.
+
+# Where enquiries are delivered (defaults to the active client's email).
+CONTACT_TO_EMAIL="hello@example.com"
+
+# Verified sender for Resend / MailChannels.
+CONTACT_FROM_EMAIL="Website <onboarding@resend.dev>"
+
+# Preferred email provider.
+RESEND_API_KEY=""
+
+# Alternative provider.
+MAILCHANNELS_API_KEY=""
+
+# Cloudflare Turnstile (optional). Add the matching site key to the client
+# config at `forms.turnstileSiteKey`.
+TURNSTILE_SECRET_KEY=""

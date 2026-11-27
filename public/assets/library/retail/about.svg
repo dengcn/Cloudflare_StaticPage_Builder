@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="About image placeholder for Fern &amp; Field">
+  <rect width="1200" height="900" fill="#fdf2f5"/>
+  <rect x="120" y="402.6961290463805" width="250" height="237" rx="10" fill="#9d174d" fill-opacity="0.06"/>
+  <rect x="450" y="345.87276979349554" width="250" height="294" rx="10" fill="#9d174d" fill-opacity="0.09"/>
+  <rect x="780" y="323.8123614154756" width="250" height="316" rx="10" fill="#9d174d" fill-opacity="0.12"/>
+  <g fill="none" stroke="#9d174d" stroke-opacity="0.28" stroke-width="3">
+    <circle cx="600" cy="300" r="150"/>
+    <path d="M450 300h300M600 150v300"/>
+  </g>
+  <text x="600" y="800" font-family="system-ui, sans-serif" font-size="26" fill="#9d174d" fill-opacity="0.6" text-anchor="middle">About image placeholder · 1200 × 900</text>
+</svg>

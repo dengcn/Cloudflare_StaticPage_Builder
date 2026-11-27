@@ -1,0 +1,33 @@
+{
+  "name": "cloudflare-static-page-builder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Multi-category static website template platform for small businesses, built with Astro + Tailwind and hosted on Cloudflare Pages.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "tsc --noEmit -p tsconfig.check.json && tsc --noEmit -p functions/tsconfig.json",
+    "validate:presets": "node scripts/check-presets.mjs",
+    "assets:placeholders": "node scripts/generate-placeholder-assets.mjs",
+    "ci": "npm run check && npm run validate:presets && npm run build",
+    "cf:dev": "wrangler pages dev ./dist",
+    "deploy": "npm run build && wrangler pages deploy ./dist",
+    "deploy:preview": "npm run build && wrangler pages deploy ./dist --branch preview"
+  },
+  "dependencies": {
+    "@astrojs/tailwind": "^5.1.5",
+    "astro": "^4.16.19",
+    "tailwindcss": "^3.4.19"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250204.0",
+    "typescript": "^5.6.3",
+    "wrangler": "^3.114.0"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  }
+}

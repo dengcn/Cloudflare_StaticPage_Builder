@@ -1,0 +1,107 @@
+---
+import type { Section } from '../../config/types';
+import { site } from '../../config/active-client';
+import SectionShell from '../common/SectionShell.astro';
+import Icon from '../common/Icon.astro';
+
+interface Props {
+  section: Section;
+}
+
+const { section } = Astro.props;
+const allServices = site.services ?? [];
+const services = section.limit ? allServices.slice(0, section.limit) : allServices;
+const variant = section.variant ?? 'grid';
+---
+
+{
+  services.length > 0 && (
+    <SectionShell {section}>
+      {variant === 'list' ? (
+        <ul class="divide-y divide-line border-y border-line">
+          {services.map((service) => (
+            <li class="grid gap-4 py-7 sm:grid-cols-[3rem_1fr_auto] sm:items-start sm:gap-6">
+              <span class="icon-badge" aria-hidden="true">
+                <Icon name={service.icon ?? 'check'} class="h-5 w-5" />
+              </span>
+              <div>
+                <h3 class="text-lg font-semibold">{service.title}</h3>
+                <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-ink/70">
+                  {service.description}
+                </p>
+                {service.features?.length ? (
+                  <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-ink/70">
+                    {service.features.map((feature) => (
+                      <li class="flex items-center gap-1.5">
+                        <Icon name="check" class="h-4 w-4 text-primary" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+              <div class="sm:text-right">
+                {service.price && (
+                  <p class="font-heading text-lg font-semibold text-primary">{service.price}</p>
+                )}
+                {service.href && (
+                  <a href={service.href} class="link mt-1 inline-flex items-center gap-1 text-sm">
+                    Learn more<span class="sr-only"> about {service.title}</span>
+                    <Icon name="arrow-right" class="h-3.5 w-3.5" />
+                  </a>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((service) => (
+            <li class="card group flex flex-col transition-colors hover:border-primary/35">
+              <span class="icon-badge" aria-hidden="true">
+                <Icon name={service.icon ?? 'check'} class="h-5 w-5" />
+              </span>
+              <h3 class="mt-4 text-lg font-semibold">{service.title}</h3>
+              {service.price && (
+                <p class="mt-1 font-heading text-base font-semibold text-primary">
+                  {service.price}
+                </p>
+              )}
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-ink/70">{service.description}</p>
+
+              {service.features?.length ? (
+                <ul class="mt-4 space-y-1.5 border-t border-line pt-4 text-sm text-ink/70">
+                  {service.features.map((feature) => (
+                    <li class="flex items-start gap-2">
+                      <Icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+
+              {service.href && (
+                <a
+                  href={service.href}
+                  class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary"
+                >
+                  Learn more<span class="sr-only"> about {service.title}</span>
+                  <Icon name="arrow-right" class="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {section.cta && (
+        <div class="mt-10">
+          <a href={section.cta.href} class="btn btn-outline">
+            {section.cta.label}
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+        </div>
+      )}
+    </SectionShell>
+  )
+}
