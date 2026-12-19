@@ -2,7 +2,7 @@
  * Select which client (or demo) the site builds.
  *
  *   npm run use-client acme-dental     # a client in clients/acme-dental/
- *   npm run use-client demo:dentist    # one of the seven demo presets
+ *   npm run use-client demo:dentist    # one of the eight demo presets
  *   npm run use-client                 # re-apply: $CLIENT, else last choice
  *
  * Precedence: command-line argument → CLIENT env var → previous selection →

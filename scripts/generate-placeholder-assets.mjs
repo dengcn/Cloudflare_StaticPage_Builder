@@ -76,6 +76,15 @@ const categories = {
     ink: '#0b1220',
     glyph: 'M48 18a30 30 0 1 0 0 60 30 30 0 0 0 0-60Zm0 0v60M18 48h60M27 30c12 10 30 10 42 0M27 66c12-10 30-10 42 0',
   },
+  veterinarian: {
+    name: 'Cedar Creek Animal',
+    primary: '#2f4b8a',
+    accent: '#f4a340',
+    tint: '#f4f6fb',
+    ink: '#121a2b',
+    glyph:
+      'M23 40a6 6 0 1 0 12 0 6 6 0 1 0-12 0ZM35 26a6 6 0 1 0 12 0 6 6 0 1 0-12 0ZM49 26a6 6 0 1 0 12 0 6 6 0 1 0-12 0ZM61 40a6 6 0 1 0 12 0 6 6 0 1 0-12 0ZM48 50c-8 0-18 10-18 18 0 6 5 8 10 7 3-.6 5-2 8-2s5 1.4 8 2c5 1 10-1 10-7 0-8-10-18-18-18Z',
+  },
 };
 
 /* -------------------------------------------------------------------------- */
@@ -365,6 +374,22 @@ function documents(category, palette) {
       { text: '2. Packaging without discounting', y: 544 },
       { text: '3. Handling procurement', y: 524 },
       { text: 'Sample whitepaper - replace with the real document.', size: 10, y: 110 },
+    ]);
+  }
+
+  if (category === 'veterinarian') {
+    docs['new-client-pet-form.pdf'] = pdf([
+      { text: 'New client & pet history', size: 22, bold: true, y: 762 },
+      { text: palette.name, size: 12, y: 736 },
+      { text: 'Please complete before your first visit', size: 13, bold: true, y: 690 },
+      { text: 'Owner name: ________________________________', y: 660 },
+      { text: 'Phone: ____________________  Email: ____________________', y: 636 },
+      { text: 'Pet name: ______________  Species/breed: ______________', y: 612 },
+      { text: 'Age: ______  Sex: ______  Spayed/neutered: [ ] Yes  [ ] No', y: 588 },
+      { text: 'Last vaccines & previous clinic: ______________________', y: 564 },
+      { text: 'Current meds / allergies: ______________________', y: 540 },
+      { text: 'Pet insurer & policy #: ______________________', y: 516 },
+      { text: 'Sample form - replace with the client real intake PDF.', size: 10, y: 110 },
     ]);
   }
 

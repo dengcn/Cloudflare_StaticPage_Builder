@@ -444,7 +444,8 @@ library/                     # demo placeholders, one folder per preset
     ├── accountant/          # … tax-preparation-checklist.pdf, bookkeeping-services.pdf
     ├── marketing/           # … capabilities-deck.pdf
     ├── retail/              # … lookbook-spring.pdf
-    └── consulting/          # … whitepaper-*.pdf
+    ├── consulting/          # … whitepaper-*.pdf
+    └── veterinarian/        # … new-client-pet-form.pdf
 ```
 
 - Paths in the config are public paths: `/assets/site/hero.svg` for the

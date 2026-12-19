@@ -6,6 +6,7 @@ import { accountantPreset } from './accountant';
 import { marketingPreset } from './marketing';
 import { retailPreset } from './retail';
 import { consultingPreset } from './consulting';
+import { veterinarianPreset } from './veterinarian';
 
 /**
  * Every category preset, keyed by category. `active-client.ts` imports one of
@@ -19,6 +20,7 @@ export const presets: Record<Category, SiteConfig> = {
   marketing: marketingPreset,
   retail: retailPreset,
   consulting: consultingPreset,
+  veterinarian: veterinarianPreset,
 };
 
 export function getPreset(category: Category): SiteConfig {
@@ -33,4 +35,5 @@ export {
   marketingPreset,
   retailPreset,
   consultingPreset,
+  veterinarianPreset,
 };

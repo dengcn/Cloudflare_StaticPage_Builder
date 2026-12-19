@@ -17,7 +17,8 @@ export type Category =
   | 'accountant'
   | 'marketing'
   | 'retail'
-  | 'consulting';
+  | 'consulting'
+  | 'veterinarian';
 
 export const CATEGORIES: Category[] = [
   'restaurant',
@@ -27,6 +28,7 @@ export const CATEGORIES: Category[] = [
   'marketing',
   'retail',
   'consulting',
+  'veterinarian',
 ];
 
 /** Human readable label + default image folder for each category. */
@@ -68,6 +70,11 @@ export const CATEGORY_META: Record<
     label: 'Consulting Firm',
     assetFolder: 'consulting',
     schemaType: 'ProfessionalService',
+  },
+  veterinarian: {
+    label: 'Veterinary Clinic & Animal Hospital',
+    assetFolder: 'veterinarian',
+    schemaType: 'VeterinaryCare',
   },
 };
 

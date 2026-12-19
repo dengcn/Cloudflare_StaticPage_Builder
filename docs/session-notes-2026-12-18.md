@@ -304,3 +304,13 @@ spots are solved on top of Astro, not by replacing it.
 3. Image optimization.
 4. A Privacy Policy page.
 5. A CMS (Keystatic, Pages CMS or Decap).
+
+---
+
+## 10. Multi-agent demo (veterinarian preset)
+
+On branch `demo/veterinarian-agents`, a 4-agent team (architect on Opus,
+builder on Sonnet, content-writer and qa on Haiku) added an 8th preset,
+`veterinarian`. Full write-up: [demo/multi-agent-demo-report.md](demo/multi-agent-demo-report.md).
+Spec: [demo/veterinarian-spec.md](demo/veterinarian-spec.md). Agent
+definitions: `.claude/agents/`.

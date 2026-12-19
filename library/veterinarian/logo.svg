@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Cedar Creek Animal logo placeholder">
+  <rect width="96" height="96" rx="16" fill="#2f4b8a"/>
+  <circle cx="48" cy="48" r="32" fill="none" stroke="#f4a340" stroke-width="2" stroke-opacity="0.55"/>
+  <path d="M23 40a6 6 0 1 0 12 0 6 6 0 1 0-12 0ZM35 26a6 6 0 1 0 12 0 6 6 0 1 0-12 0ZM49 26a6 6 0 1 0 12 0 6 6 0 1 0-12 0ZM61 40a6 6 0 1 0 12 0 6 6 0 1 0-12 0ZM48 50c-8 0-18 10-18 18 0 6 5 8 10 7 3-.6 5-2 8-2s5 1.4 8 2c5 1 10-1 10-7 0-8-10-18-18-18Z" fill="none" stroke="#f4a340" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,12 +1,12 @@
 # Cloudflare Static Page Builder
 
 A fast, static, single-config website platform for small businesses, built with
-**Astro + Tailwind CSS** and hosted on **Cloudflare Pages**. Seven business
+**Astro + Tailwind CSS** and hosted on **Cloudflare Pages**. Eight business
 categories share one core engine. Each client lives in its own folder under
 `clients/` — one config file plus one asset folder — so one repository serves
 every client and a fix to the engine reaches all of them.
 
-> **Status:** All four phases complete — core engine, feature modules, seven
+> **Status:** All four phases complete — core engine, feature modules, eight
 > category presets with a full placeholder asset library, and the client
 > onboarding guide (`ONBOARDING.md`).
 
@@ -17,7 +17,7 @@ npm install
 npm run dev        # http://localhost:4321
 ```
 
-Pick what to build — a client, or one of the seven demos:
+Pick what to build — a client, or one of the eight demos:
 
 ```bash
 npm run new-client -- acme-dental --from dentist --name "Acme Dental" --domain acmedental.com
@@ -59,15 +59,16 @@ With no provider configured the function still validates and logs the enquiry.
 
 ## Categories
 
-| Category   | Preset                        | Signature modules                                    |
-| ---------- | ----------------------------- | ---------------------------------------------------- |
-| restaurant | Ember & Oak                   | Menu (dietary tags, PDF), hours, reservations        |
-| lawyer     | Whitmore & Hale LLP           | Practice areas, attorney cards, bar admissions       |
-| dentist    | Northside Dental Studio       | Treatments, insurance list, emergency banner         |
-| accountant | Ledger & Co.                  | Pricing tiers, tax checklists, trust indicators      |
-| marketing  | Momentum Studio               | Filterable portfolio, logo marquee, packages         |
-| retail     | Fern & Field                  | Product gallery, lookbook PDF, hold inquiries        |
-| consulting | Northwind Advisory            | Methodology timeline, industries, whitepapers        |
+| Category     | Preset                      | Signature modules                                       |
+| ------------ | --------------------------- | ------------------------------------------------------- |
+| restaurant   | Ember & Oak                 | Menu (dietary tags, PDF), hours, reservations           |
+| lawyer       | Whitmore & Hale LLP         | Practice areas, attorney cards, bar admissions          |
+| dentist      | Northside Dental Studio     | Treatments, insurance list, emergency banner            |
+| accountant   | Ledger & Co.                | Pricing tiers, tax checklists, trust indicators         |
+| marketing    | Momentum Studio             | Filterable portfolio, logo marquee, packages            |
+| retail       | Fern & Field                | Product gallery, lookbook PDF, hold inquiries           |
+| consulting   | Northwind Advisory          | Methodology timeline, industries, whitepapers           |
+| veterinarian | Cedar Creek Animal Hospital | Species, pet insurance, emergency line, new-client form |
 
 Each preset has its own palette, typography, navigation, copy, and asset folder.
 
@@ -85,7 +86,7 @@ public/assets/site/          (generated) copy of the selected client's assets
 src/config/active-client.ts  Re-exports the selected site — don't edit
 src/config/generated/        (generated) selection written by use-client
 src/config/types.ts          The SiteConfig contract every config implements
-src/config/presets/          Seven demo configs + `presets` registry
+src/config/presets/          Eight demo configs + `presets` registry
 src/components/common/       Navbar, Footer, SEOHead, ContactForm, Icon, renderer
 src/components/modules/      Hero, Menu, Team, Portfolio, Services, Pricing, …
 src/layouts/BaseLayout.astro Injects brand colours + fonts as CSS variables
@@ -106,8 +107,8 @@ fall back to the top-level data arrays (`services`, `menu`, `team`, `portfolio`,
 
 ## Verified
 
-- `npm run ci` passes: type-check, all 7 presets valid, every referenced asset present.
-- All 7 presets build 5 static pages each with no client-side framework JS.
+- `npm run ci` passes: type-check, all 8 presets valid, every referenced asset present.
+- All 8 presets build 5 static pages each with no client-side framework JS.
 - Lighthouse (production build, mobile emulation) for every category, on `/` and
   `/contact`: **100 / 100 / 100 / 100** for Performance, Accessibility, Best
   Practices and SEO.
