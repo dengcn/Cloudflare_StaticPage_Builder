@@ -1,8 +1,8 @@
 # Onboarding a New Client
 
 This guide takes a new client from "signed" to "live" using this template. The
-whole job is: **one config file, one asset folder, three environment
-variables.**
+whole job is: **one client folder (config + assets), three environment
+variables.** Every client lives in `clients/<slug>/` in this one repository.
 
 - [1. The 30-second version](#1-the-30-second-version)
 - [2. Launch checklist](#2-launch-checklist)
@@ -20,15 +20,17 @@ variables.**
 ## 1. The 30-second version
 
 ```bash
-cp src/config/presets/lawyer.ts src/config/presets/acme-legal.ts   # 1. copy a preset
-#   edit acme-legal.ts, replace every value
-#   edit src/config/active-client.ts to export acme-legal             # 2. activate
-#   replace files in public/assets/library/lawyer/                    # 3. swap images
-npm run ci && npm run deploy                                          # 4. ship
+npm run new-client -- acme-legal --from lawyer --name "Acme Legal" --domain acmelegal.com  # 1. scaffold
+#   edit clients/acme-legal/site.config.ts, replace every value
+#   replace files in clients/acme-legal/assets/                                           # 2. swap images
+npm run use-client acme-legal && npm run dev                                              # 3. preview
+npm run ci && npm run deploy                                                              # 4. ship
 ```
 
-Nothing else in the codebase changes. There is no database, no CMS, no server
-runtime beyond one Pages Function for the contact form.
+Nothing outside `clients/acme-legal/` changes. There is no database, no CMS, no
+server runtime beyond one Pages Function for the contact form.
+
+> **Keep this repository private** once real client folders are in it.
 
 ---
 
@@ -49,16 +51,23 @@ npm install
 npm run dev      # http://localhost:4321
 ```
 
-### 2.2 Create the client config
+### 2.2 Create the client
 
-Presets are complete, working examples. **Copy one — don't edit it in place**
-unless the repository is dedicated to a single client.
+Presets are complete, working demos. **Never edit a preset for a client** —
+scaffold a client folder from one:
 
 ```bash
-cp src/config/presets/dentist.ts src/config/presets/acme-dental.ts
+npm run new-client -- acme-dental --from dentist --name "Acme Dental" --domain acmedental.com
+# positional form also works: npm run new-client acme-dental dentist
 ```
 
-Then work through the file top to bottom. The minimum set of fields to change:
+This creates `clients/acme-dental/` with `site.config.ts` (the preset, with the
+business name replaced and `seo.siteUrl` set), `assets/` (the preset's
+placeholders) and `client.json` (source preset, Cloudflare Pages project name,
+domain). The slug is lowercase letters, digits and dashes; it is also the
+default Pages project name.
+
+Then work through `site.config.ts` top to bottom. The minimum set of fields to change:
 
 | Field | Why it matters |
 | --- | --- |
@@ -76,26 +85,31 @@ Then work through the file top to bottom. The minimum set of fields to change:
 Delete anything the client does not need (an unused `portfolio` array is simply
 never rendered) and remove the matching section entry from the page.
 
-### 2.3 Activate it
+`npm run validate:presets` prints **launch warnings** for a client that still
+carries the preset's sample phone, email, street address or business name, the
+demo `footerNote` disclaimer, an SVG share image, or no domain.
 
-`src/config/active-client.ts` is the only wiring:
+### 2.3 Select it
 
-```ts
-import type { SiteConfig } from './types';
-import { acmeDental } from './presets/acme-dental';
-
-export const site: SiteConfig = acmeDental;
-export default site;
+```bash
+npm run use-client acme-dental    # a client
+npm run use-client demo:dentist   # a demo preset (for sales calls)
+npm run use-client                # re-apply $CLIENT or the last choice
 ```
 
-If you would rather keep the registry approach, add the new preset to
-`src/config/presets/index.ts` and export it as `presets.dentist` etc. Either
-style works; the file must export `site`.
+This writes `src/config/generated/site.ts` and copies the client's `assets/` to
+`public/assets/site/` (both git-ignored). `npm run dev`, `build` and `check` run
+it automatically, so the last selection sticks. The `CLIENT` environment
+variable overrides it — that is how Cloudflare Pages knows which client to
+build. **Do not edit `src/config/active-client.ts`.**
 
 ### 2.4 Replace the assets
 
-Every category folder ships with placeholders. Replace the files in place —
-same names, same folders — and nothing else needs updating.
+`clients/<slug>/assets/` starts as a copy of the preset's placeholders.
+Replace the files there — same names — and nothing else needs updating. Configs
+reference them as `/assets/site/<file>`. After swapping images while
+`npm run dev` is running, restart it (or rerun `npm run use-client`) so the copy
+in `public/assets/site/` refreshes.
 
 | File | Use | Recommended size |
 | --- | --- | --- |
@@ -110,7 +124,7 @@ same names, same folders — and nothing else needs updating.
 Rules of thumb:
 
 - **Prefer `.webp` or `.avif`** for photography; keep the same base name and
-  update the path in the config (`.svg` → `.webp`).
+  update the path in the config (`/assets/site/hero.svg` → `/assets/site/hero.webp`).
 - Keep hero images under ~250 KB. Lighthouse scores here assume optimised
   images; a 4 MB hero will sink Performance no matter how good the CSS is.
 - The **OG image must be PNG or JPG**. Most social platforms will not render an
@@ -118,10 +132,10 @@ Rules of thumb:
 - Do not delete `public/assets/shared/` — it holds the generic placeholder used
   by components when a client has no image.
 
-If you need a fresh set of placeholders for a new category:
+If you need a fresh set of demo placeholders:
 
 ```bash
-npm run assets:placeholders     # ⚠ overwrites every file in the library folders
+npm run assets:placeholders     # ⚠ overwrites every file in library/ (never touches clients/)
 ```
 
 ### 2.5 Contact form & email delivery
@@ -199,19 +213,30 @@ page, which uses `seo.title` verbatim.
 
 ### 2.8 Deploy
 
+Each client gets **its own Cloudflare Pages project**, all built from this one
+repository. A push to `main` rebuilds every client's project, so engine fixes
+reach everyone.
+
 **Dashboard (recommended):**
 
-1. Push the repository to GitHub/GitLab.
-2. Cloudflare Pages → *Create project* → connect the repo.
+1. Push the repository to GitHub/GitLab (private).
+2. Cloudflare Pages → *Create project* → connect the repo. Name it after the
+   client (the `pagesProject` in `client.json`).
 3. Framework preset: **Astro**. Build command `npm run build`, output `dist`.
-4. Add the environment variables from 2.5 (Production *and* Preview).
+4. Add the build variable **`CLIENT=<slug>`**, plus the variables from 2.5
+   (Production *and* Preview).
 5. Deploy, then add the custom domain under *Custom domains*.
 
-**Wrangler:**
+**Wrangler (direct upload):**
 
 ```bash
-npm run deploy            # build + wrangler pages deploy ./dist
+npx wrangler pages project create acme-dental --production-branch main   # once
+npm run deploy acme-dental          # selects, builds, uploads to client.json → pagesProject
+npm run deploy:preview acme-dental  # to the preview branch
 ```
+
+`npm run deploy` also sets `SITE_URL` from `client.json → domain`. Demos deploy
+to `demo-<preset>` projects (e.g. `npm run deploy demo:dentist`).
 
 `wrangler.toml` already declares `pages_build_output_dir = "./dist"`, so
 `wrangler pages dev` and `wrangler pages deploy` both work without flags.
@@ -235,7 +260,7 @@ business: {
   legalName: 'Northside Dental Studio PLLC',   // footer copyright
   tagline: 'Calm, careful dentistry.',          // header (short) + hero fallback
   description: '…',                             // meta description fallback, schema
-  logo: '/assets/library/dentist/logo.svg',
+  logo: '/assets/site/logo.svg',
   logoAlt: 'Northside Dental Studio logo',
   phone: '(206) 555-0177',
   email: 'hello@northsidedental.com',
@@ -408,9 +433,11 @@ Two gotchas:
 ## 5. Asset library
 
 ```
+clients/<slug>/assets/       # the client's own files → served at /assets/site/
 public/assets/
 ├── shared/                  # generic placeholders + social icons
-└── library/
+└── site/                    # (generated) copy of the selected site's assets
+library/                     # demo placeholders, one folder per preset
     ├── restaurant/          # logo.svg hero.svg about.svg og.svg team-1..3 work-1..4 menu.pdf
     ├── lawyer/              # … consultation-guide.pdf
     ├── dentist/             # … new-patient-forms.pdf
@@ -420,10 +447,10 @@ public/assets/
     └── consulting/          # … whitepaper-*.pdf
 ```
 
-- Paths in the config are absolute public paths: `/assets/library/dentist/hero.svg`.
-- Keep a client's images in their category folder. If two clients share a
-  category, give each its own repository (or its own folder + paths) — do not
-  overwrite a live client's images.
+- Paths in the config are public paths: `/assets/site/hero.svg` for the
+  client's own files, `/assets/shared/…` for the generic ones.
+- Each client has its own `assets/` folder, so two clients in the same category
+  never touch each other's files, and a build ships only one client's assets.
 - Images are lazy-loaded with explicit `width`/`height` to avoid layout shift.
   Astro does **not** optimise files in `/public`; optimise before committing.
 - Moving to Cloudflare R2 later: change the paths in the config to absolute
@@ -439,11 +466,13 @@ Say you want `veterinarian`:
    and add an entry to `CATEGORY_META` (label, `assetFolder`, schema type such
    as `VeterinaryCare`).
 2. Copy a preset: `cp src/config/presets/dentist.ts src/config/presets/veterinarian.ts`,
-   set `category: 'veterinarian'`, and rewrite the copy.
+   set `category: 'veterinarian'`, rename the export to `veterinarianPreset`,
+   and rewrite the copy (asset paths stay `/assets/site/…`).
 3. Register it in `src/config/presets/index.ts`.
 4. Add the folder + palette to `scripts/generate-placeholder-assets.mjs`, then
-   `npm run assets:placeholders`.
-5. `npm run validate:presets && npm run build`.
+   `npm run assets:placeholders` (creates `library/veterinarian/`).
+5. `npm run use-client demo:veterinarian && npm run ci`.
+6. Clients can now be scaffolded with `--from veterinarian`.
 
 ---
 

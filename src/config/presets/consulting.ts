@@ -15,7 +15,7 @@ export const consultingPreset: SiteConfig = {
     tagline: 'Operating clarity for companies at an inflection point.',
     description:
       'A nine-partner advisory firm in Chicago working with mid-market leadership teams on pricing, operating model, and post-acquisition integration. Engagements are small, senior, and measured in quarters — not billable hours.',
-    logo: '/assets/library/consulting/logo.svg',
+    logo: '/assets/site/logo.svg',
     logoAlt: 'Northwind Advisory logo',
     phone: '(312) 555-0188',
     email: 'engage@northwindadvisory.com',
@@ -71,7 +71,7 @@ export const consultingPreset: SiteConfig = {
     title: 'Northwind Advisory — Operating & Pricing Strategy for Mid-Market Firms',
     description:
       'Chicago advisory firm for mid-market leadership teams: pricing strategy, operating model design, and post-acquisition integration. Nine partners, senior-only teams.',
-    ogImage: '/assets/library/consulting/og.svg',
+    ogImage: '/assets/site/og.svg',
     keywords: [
       'mid-market consulting Chicago',
       'pricing strategy consulting',
@@ -109,7 +109,7 @@ export const consultingPreset: SiteConfig = {
         title: 'The decisions that change the next three years.',
         description:
           'Pricing, operating model, and integration work for companies between $50M and $750M — delivered by partners who have run the functions they advise.',
-        image: '/assets/library/consulting/hero.svg',
+        image: '/assets/site/hero.svg',
         cta: { label: 'Request a conversation', href: '/contact' },
         secondaryCta: { label: 'Our services', href: '/services' },
       },
@@ -200,14 +200,14 @@ export const consultingPreset: SiteConfig = {
             title: 'Operational resilience in mid-market firms',
             description:
               'Why firms that map critical processes recover three times faster, and a ninety-day plan to build the map.',
-            file: '/assets/library/consulting/whitepaper-operational-resilience.pdf',
+            file: '/assets/site/whitepaper-operational-resilience.pdf',
             type: 'PDF whitepaper',
           },
           {
             title: 'Pricing strategy for B2B services',
             description:
               'The three pricing models that work, packaging without discounting, and how to handle procurement.',
-            file: '/assets/library/consulting/whitepaper-pricing-strategy.pdf',
+            file: '/assets/site/whitepaper-pricing-strategy.pdf',
             type: 'PDF whitepaper',
           },
         ],
@@ -232,7 +232,7 @@ export const consultingPreset: SiteConfig = {
       'That constraint shapes everything. We decline roughly two-thirds of the enquiries we receive, usually because the problem is not yet well enough defined to solve in twelve weeks. When we do take an engagement, the partner who takes your first call is the partner in the room for the whole twelve.',
       'We publish our methods because they are not the moat. The moat is judgement, and judgement does not scale by hiring more juniors.',
     ],
-    image: '/assets/library/consulting/about.svg',
+    image: '/assets/site/about.svg',
     values: [
       {
         title: 'Partners do the work',
@@ -485,7 +485,7 @@ export const consultingPreset: SiteConfig = {
       name: 'Katherine Reyes',
       role: 'Founding Partner · Pricing',
       bio: 'Katherine spent eleven years running pricing for a $1.4B industrial distributor before founding Northwind. She has priced everything from fasteners to legal services.',
-      image: '/assets/library/consulting/team-1.svg',
+      image: '/assets/site/team-1.svg',
       credentials: ['MBA, University of Chicago Booth', 'Former VP Pricing, Meridian Group'],
       specialties: ['Pricing', 'Packaging', 'Commercial strategy'],
       email: 'kreyes@northwindadvisory.com',
@@ -495,7 +495,7 @@ export const consultingPreset: SiteConfig = {
       name: 'Daniel Osei',
       role: 'Founding Partner · Operating Model',
       bio: 'Daniel has led three operating model transformations as an executive and advised on a dozen more. He is direct about which reorganisations are worth the disruption.',
-      image: '/assets/library/consulting/team-2.svg',
+      image: '/assets/site/team-2.svg',
       credentials: ['Former COO, Harborline Logistics', 'BA, Morehouse College'],
       specialties: ['Operating model', 'Org design', 'Performance management'],
       email: 'dosei@northwindadvisory.com',
@@ -504,7 +504,7 @@ export const consultingPreset: SiteConfig = {
       name: 'Marta Lindqvist',
       role: 'Partner · Integration',
       bio: 'Marta runs post-acquisition integration work, usually starting before close. She has taken eleven deals from letter of intent to a functioning combined business.',
-      image: '/assets/library/consulting/team-3.svg',
+      image: '/assets/site/team-3.svg',
       credentials: ['Former Integration Lead, Kestrel Partners', 'MSc, Stockholm School of Economics'],
       specialties: ['M&A integration', 'Synergy validation', 'Change management'],
       email: 'mlindqvist@northwindadvisory.com',
@@ -516,14 +516,14 @@ export const consultingPreset: SiteConfig = {
       title: 'Operational resilience in mid-market firms',
       description:
         'Why firms that map critical processes recover three times faster, and a ninety-day plan to build the map.',
-      file: '/assets/library/consulting/whitepaper-operational-resilience.pdf',
+      file: '/assets/site/whitepaper-operational-resilience.pdf',
       type: 'PDF whitepaper',
     },
     {
       title: 'Pricing strategy for B2B services',
       description:
         'The three pricing models that work, packaging without discounting, and how to handle procurement.',
-      file: '/assets/library/consulting/whitepaper-pricing-strategy.pdf',
+      file: '/assets/site/whitepaper-pricing-strategy.pdf',
       type: 'PDF whitepaper',
     },
   ],

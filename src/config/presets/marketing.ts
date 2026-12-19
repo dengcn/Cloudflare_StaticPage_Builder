@@ -15,7 +15,7 @@ export const marketingPreset: SiteConfig = {
     tagline: 'Brand and demand, built to compound.',
     description:
       'A twelve-person brand and growth studio in Austin working with founder-led companies between Series A and Series C. We build the identity, the site, and the demand engine — then hand you the keys.',
-    logo: '/assets/library/marketing/logo.svg',
+    logo: '/assets/site/logo.svg',
     logoAlt: 'Momentum Studio logo',
     phone: '(512) 555-0134',
     email: 'projects@momentumstudio.co',
@@ -74,7 +74,7 @@ export const marketingPreset: SiteConfig = {
     title: 'Momentum Studio — Brand & Growth Studio in Austin, TX',
     description:
       'Brand identity, websites, and demand generation for founder-led companies. A twelve-person studio in Austin, shipping work that compounds.',
-    ogImage: '/assets/library/marketing/og.svg',
+    ogImage: '/assets/site/og.svg',
     keywords: [
       'brand studio Austin',
       'B2B website design',
@@ -110,7 +110,7 @@ export const marketingPreset: SiteConfig = {
         title: 'Work that keeps working after launch.',
         description:
           'We build brands, websites, and demand engines for companies that have found product-market fit and now need to be understood.',
-        image: '/assets/library/marketing/hero.svg',
+        image: '/assets/site/hero.svg',
         cta: { label: 'Start a project', href: '/contact' },
         secondaryCta: { label: 'See the work', href: '/services' },
       },
@@ -211,7 +211,7 @@ export const marketingPreset: SiteConfig = {
       'Today we are twelve — strategy, design, engineering, and a small growth team that stays on after launch. We work with six to eight clients a year, which is the number that lets every project have a senior lead from kickoff to handover.',
       'We are deliberately not a full-service agency. No media buying, no PR retainers, no content mill. If a project needs those, we will introduce you to people who do them well and stay in our lane.',
     ],
-    image: '/assets/library/marketing/about.svg',
+    image: '/assets/site/about.svg',
     values: [
       {
         title: 'Strategy before pixels',
@@ -396,7 +396,7 @@ export const marketingPreset: SiteConfig = {
         category: 'Brand',
         description:
           'A new category narrative and identity system for a analytics company moving upmarket.',
-        image: '/assets/library/marketing/work-1.svg',
+        image: '/assets/site/work-1.svg',
         tags: ['Positioning', 'Identity', 'Messaging'],
         href: '/contact',
       },
@@ -405,7 +405,7 @@ export const marketingPreset: SiteConfig = {
         category: 'Website',
         description:
           'Six-week rebuild that doubled demo requests and cut page weight by 62%.',
-        image: '/assets/library/marketing/work-2.svg',
+        image: '/assets/site/work-2.svg',
         tags: ['Design', 'Build', 'CMS'],
         href: '/contact',
       },
@@ -414,7 +414,7 @@ export const marketingPreset: SiteConfig = {
         category: 'Campaign',
         description:
           'Integrated launch across paid, lifecycle, and events for a new product line.',
-        image: '/assets/library/marketing/work-3.svg',
+        image: '/assets/site/work-3.svg',
         tags: ['Campaign', 'Paid media', 'Creative'],
         href: '/contact',
       },
@@ -423,7 +423,7 @@ export const marketingPreset: SiteConfig = {
         category: 'Retail',
         description:
           'Packaging, in-store signage, and a shop site that finally matched the product.',
-        image: '/assets/library/marketing/work-4.svg',
+        image: '/assets/site/work-4.svg',
         tags: ['Packaging', 'Signage', 'E-commerce'],
         href: '/contact',
       },
@@ -432,7 +432,7 @@ export const marketingPreset: SiteConfig = {
         category: 'Website',
         description:
           'A component library and documentation set that let a five-person team ship weekly.',
-        image: '/assets/library/marketing/work-1.svg',
+        image: '/assets/site/work-1.svg',
         tags: ['Design system', 'Documentation'],
         href: '/contact',
       },
@@ -441,7 +441,7 @@ export const marketingPreset: SiteConfig = {
         category: 'Brand',
         description:
           'A quieter identity for a company that had outgrown its first logo.',
-        image: '/assets/library/marketing/work-2.svg',
+        image: '/assets/site/work-2.svg',
         tags: ['Identity', 'Guidelines'],
         href: '/contact',
       },
@@ -497,7 +497,7 @@ export const marketingPreset: SiteConfig = {
       name: 'Maya Ellison',
       role: 'Founder & Strategy',
       bio: 'Maya leads positioning work and has a useful habit of asking what the company would say if it could only say one thing.',
-      image: '/assets/library/marketing/team-1.svg',
+      image: '/assets/site/team-1.svg',
       credentials: ['Previously Head of Brand, Fathom', 'BA, Rice University'],
       specialties: ['Positioning', 'Naming', 'Messaging'],
       email: 'maya@momentumstudio.co',
@@ -506,7 +506,7 @@ export const marketingPreset: SiteConfig = {
       name: 'Dev Raman',
       role: 'Creative Director',
       bio: 'Dev runs design across brand and web. He has strong opinions about type and no interest in trends that date in eighteen months.',
-      image: '/assets/library/marketing/team-2.svg',
+      image: '/assets/site/team-2.svg',
       credentials: ['Awwwards jury, 2023–2025', 'Previously at Instrument'],
       specialties: ['Identity', 'Art direction', 'Design systems'],
       email: 'dev@momentumstudio.co',
@@ -515,7 +515,7 @@ export const marketingPreset: SiteConfig = {
       name: 'Priya Shah',
       role: 'Head of Growth',
       bio: 'Priya builds the measurement layer first, then the campaigns. She will tell you when a channel is not working.',
-      image: '/assets/library/marketing/team-3.svg',
+      image: '/assets/site/team-3.svg',
       credentials: ['Ex-Growth Lead, Cadence', 'Google Ads certified'],
       specialties: ['Paid media', 'Lifecycle', 'Analytics'],
       email: 'priya@momentumstudio.co',
@@ -616,7 +616,7 @@ export const marketingPreset: SiteConfig = {
     {
       title: 'Capabilities overview',
       description: 'What we do, how we price it, and who does the work.',
-      file: '/assets/library/marketing/capabilities-deck.pdf',
+      file: '/assets/site/capabilities-deck.pdf',
       type: 'PDF deck',
     },
   ],

@@ -15,7 +15,7 @@ export const restaurantPreset: SiteConfig = {
     tagline: 'Wood-fired cooking, natural wine, and a seat by the window.',
     description:
       'Ember & Oak is a neighbourhood bistro in Portland’s Pearl District serving seasonal, wood-fired plates, fresh pasta, and a thoughtful list of natural wines.',
-    logo: '/assets/library/restaurant/logo.svg',
+    logo: '/assets/site/logo.svg',
     logoAlt: 'Ember & Oak monogram',
     phone: '(503) 555-0148',
     email: 'hello@emberandoak.com',
@@ -70,7 +70,7 @@ export const restaurantPreset: SiteConfig = {
     title: 'Ember & Oak — Wood-Fired Bistro in Portland, OR',
     description:
       'Seasonal wood-fired plates, handmade pasta, and natural wine in Portland’s Pearl District. Book a table at Ember & Oak.',
-    ogImage: '/assets/library/restaurant/og.svg',
+    ogImage: '/assets/site/og.svg',
     keywords: ['wood-fired restaurant Portland', 'Pearl District bistro', 'natural wine Portland'],
   },
 
@@ -101,7 +101,7 @@ export const restaurantPreset: SiteConfig = {
         title: 'Cooked over fire. Served with care.',
         description:
           'A neighbourhood bistro built around a wood-fired oven, local farms, and a wine list that changes with the weather.',
-        image: '/assets/library/restaurant/hero.svg',
+        image: '/assets/site/hero.svg',
         cta: { label: 'Book a table', href: '/contact' },
         secondaryCta: { label: 'View the menu', href: '/services' },
       },
@@ -115,7 +115,7 @@ export const restaurantPreset: SiteConfig = {
           'Chef Marisol Vega grew up cooking alongside her grandmother in Oaxaca, where smoke, citrus, and patience did most of the work. That philosophy shapes every plate that leaves our kitchen.',
           'We work with a dozen farms within 60 miles, change the menu monthly, and keep a standing table for regulars who have been with us since the beginning.',
         ],
-        image: '/assets/library/restaurant/about.svg',
+        image: '/assets/site/about.svg',
         cta: { label: 'More about us', href: '/about' },
       },
       {
@@ -192,7 +192,7 @@ export const restaurantPreset: SiteConfig = {
       'Our kitchen is led by Chef Marisol Vega, whose cooking draws on her family’s Oaxacan roots and the bounty of the Pacific Northwest. The dining room is run by co-owner Theo Bennett, who curates a wine list focused on small producers and low-intervention bottles.',
       'We are proud to be a living-wage employer, to compost nearly all of our kitchen waste, and to donate a portion of every private event to the Oregon Food Bank.',
     ],
-    image: '/assets/library/restaurant/about.svg',
+    image: '/assets/site/about.svg',
     values: [
       {
         title: 'Cooked over fire',
@@ -267,7 +267,7 @@ export const restaurantPreset: SiteConfig = {
   },
 
   menu: {
-    pdf: '/assets/library/restaurant/menu.pdf',
+    pdf: '/assets/site/menu.pdf',
     note: 'Consuming raw or undercooked ingredients may increase your risk of foodborne illness.',
     categories: [
       {
@@ -400,7 +400,7 @@ export const restaurantPreset: SiteConfig = {
       name: 'Marisol Vega',
       role: 'Chef & Co-Owner',
       bio: 'Marisol grew up cooking over a comal in Oaxaca and has spent two decades in Pacific Northwest kitchens. She leads the menu, the farm relationships, and the relentless pursuit of better bread.',
-      image: '/assets/library/restaurant/team-1.svg',
+      image: '/assets/site/team-1.svg',
       credentials: ['Culinary Institute of America', 'James Beard semifinalist, 2023'],
       specialties: ['Wood-fired cooking', 'Oaxacan cuisine', 'Seasonal menus'],
     },
@@ -408,7 +408,7 @@ export const restaurantPreset: SiteConfig = {
       name: 'Theo Bennett',
       role: 'Wine Director & Co-Owner',
       bio: 'Theo built the wine list around small growers and low-intervention bottles. He is happiest when he is pouring something nobody has heard of and explaining why it works.',
-      image: '/assets/library/restaurant/team-2.svg',
+      image: '/assets/site/team-2.svg',
       credentials: ['Court of Master Sommeliers, Level 2'],
       specialties: ['Natural wine', 'Pairings', 'Private events'],
     },
@@ -416,7 +416,7 @@ export const restaurantPreset: SiteConfig = {
       name: 'Nadia Okafor',
       role: 'General Manager',
       bio: 'Nadia keeps the dining room running with warmth and precision. If you have a special request, she is the person who will make it happen.',
-      image: '/assets/library/restaurant/team-3.svg',
+      image: '/assets/site/team-3.svg',
       credentials: ['Hospitality Management, PSU'],
       specialties: ['Guest experience', 'Team development'],
     },

@@ -16,7 +16,7 @@ export const lawyerPreset: SiteConfig = {
     tagline: 'Measured counsel for consequential decisions.',
     description:
       'Whitmore & Hale is a 14-attorney firm in downtown Minneapolis representing businesses and families in employment, estate, and commercial disputes. We take a small number of matters each year and prepare every one as if it will be tried.',
-    logo: '/assets/library/lawyer/logo.svg',
+    logo: '/assets/site/logo.svg',
     logoAlt: 'Whitmore & Hale monogram',
     phone: '(612) 555-0192',
     email: 'intake@whitmorehale.com',
@@ -72,7 +72,7 @@ export const lawyerPreset: SiteConfig = {
     title: 'Whitmore & Hale LLP — Business & Family Law in Minneapolis',
     description:
       'Minneapolis law firm for employment, estate, and commercial matters. Fourteen attorneys, twenty-five years of measured counsel. Request a confidential consultation.',
-    ogImage: '/assets/library/lawyer/og.svg',
+    ogImage: '/assets/site/og.svg',
     keywords: [
       'Minneapolis business lawyer',
       'employment attorney Minnesota',
@@ -108,7 +108,7 @@ export const lawyerPreset: SiteConfig = {
         title: 'Counsel you can build a decision on.',
         description:
           'Employment, commercial, and estate matters handled by attorneys who prepare every file as if it will be tried — and settle the ones that should settle.',
-        image: '/assets/library/lawyer/hero.svg',
+        image: '/assets/site/hero.svg',
         cta: { label: 'Request a consultation', href: '/contact' },
         secondaryCta: { label: 'Our practice areas', href: '/services' },
       },
@@ -141,7 +141,7 @@ export const lawyerPreset: SiteConfig = {
           'We founded Whitmore & Hale in 1998 after a decade at a national firm, convinced that clients were paying for leverage they never needed. Our model is deliberately simple: fewer matters, more senior attention, and a written plan for every step.',
           'That approach has kept us on the opposite side of Fortune 500 employers and across the table from national banks — and it is why 71% of our work now comes from clients we have represented before.',
         ],
-        image: '/assets/library/lawyer/about.svg',
+        image: '/assets/site/about.svg',
         cta: { label: 'Meet our attorneys', href: '/about' },
       },
       {
@@ -208,7 +208,7 @@ export const lawyerPreset: SiteConfig = {
       'Our practice is concentrated in employment law, commercial litigation, and estate and succession planning for closely held businesses. We do not take mass torts, we do not advertise on billboards, and we do not accept a matter we are not prepared to try.',
       'We are a Minnesota benefit corporation, which means our charter obliges us to weigh clients and staff alongside profit. In practice that looks like transparent fee estimates, capped-fee options for predictable work, and a standing commitment to pro bono representation for veterans.',
     ],
-    image: '/assets/library/lawyer/about.svg',
+    image: '/assets/site/about.svg',
     values: [
       {
         title: 'Preparation over leverage',
@@ -275,7 +275,7 @@ export const lawyerPreset: SiteConfig = {
             title: 'Preparing for your consultation',
             description:
               'What to bring, what to expect, and how confidentiality works from the first conversation.',
-            file: '/assets/library/lawyer/consultation-guide.pdf',
+            file: '/assets/site/consultation-guide.pdf',
             type: 'PDF guide',
           },
         ],
@@ -396,7 +396,7 @@ export const lawyerPreset: SiteConfig = {
       name: 'Eleanor Whitmore',
       role: 'Founding Partner · Employment',
       bio: 'Eleanor has defended employers in more than 200 agency charges and tried eleven discrimination cases to verdict. She founded the firm in 1998 after a decade at a national practice.',
-      image: '/assets/library/lawyer/team-1.svg',
+      image: '/assets/site/team-1.svg',
       credentials: [
         'J.D., University of Minnesota Law School',
         'Listed, Best Lawyers in America (2014–2026)',
@@ -411,7 +411,7 @@ export const lawyerPreset: SiteConfig = {
       name: 'Samuel Hale',
       role: 'Founding Partner · Commercial Litigation',
       bio: 'Sam litigates contract and shareholder disputes, with a particular focus on matters where a fast temporary restraining order changes the negotiating position.',
-      image: '/assets/library/lawyer/team-2.svg',
+      image: '/assets/site/team-2.svg',
       credentials: [
         'J.D., Georgetown University Law Center',
         'Minnesota Super Lawyers (2010–2026)',
@@ -426,7 +426,7 @@ export const lawyerPreset: SiteConfig = {
       name: 'Priya Raghavan',
       role: 'Partner · Estates & Succession',
       bio: 'Priya builds estate and succession plans for families whose wealth is tied up in a business. She is the person clients call when the plan has to survive a disagreeing sibling.',
-      image: '/assets/library/lawyer/team-3.svg',
+      image: '/assets/site/team-3.svg',
       credentials: [
         'J.D., William Mitchell College of Law',
         'Certified Specialist, Estate Planning (MN)',
@@ -510,7 +510,7 @@ export const lawyerPreset: SiteConfig = {
       title: 'Preparing for your consultation',
       description:
         'What to bring, what to expect, and how confidentiality works from the first conversation.',
-      file: '/assets/library/lawyer/consultation-guide.pdf',
+      file: '/assets/site/consultation-guide.pdf',
       type: 'PDF guide',
     },
   ],

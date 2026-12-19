@@ -15,7 +15,7 @@ export const accountantPreset: SiteConfig = {
     tagline: 'Clear books. Calm tax seasons. Better decisions.',
     description:
       'A fifteen-person CPA firm in Charlotte working with owner-operated businesses between $500K and $20M in revenue — monthly bookkeeping, tax planning, and the quarterly conversation that makes both useful.',
-    logo: '/assets/library/accountant/logo.svg',
+    logo: '/assets/site/logo.svg',
     logoAlt: 'Ledger & Co. logo',
     phone: '(704) 555-0163',
     email: 'hello@ledgerandco.com',
@@ -73,7 +73,7 @@ export const accountantPreset: SiteConfig = {
     title: 'Ledger & Co. — CPA & Bookkeeping for Charlotte Businesses',
     description:
       'Monthly bookkeeping, tax planning, and CFO advisory for owner-operated businesses in Charlotte. Transparent monthly pricing and a real person who answers the phone.',
-    ogImage: '/assets/library/accountant/og.svg',
+    ogImage: '/assets/site/og.svg',
     keywords: [
       'CPA Charlotte NC',
       'small business bookkeeping',
@@ -110,7 +110,7 @@ export const accountantPreset: SiteConfig = {
         title: 'Numbers you can actually use.',
         description:
           'Monthly bookkeeping, proactive tax planning, and a quarterly conversation about what the numbers mean — for businesses between $500K and $20M in revenue.',
-        image: '/assets/library/accountant/hero.svg',
+        image: '/assets/site/hero.svg',
         cta: { label: 'Book a consultation', href: '/contact' },
         secondaryCta: { label: 'See pricing', href: '/services' },
       },
@@ -194,14 +194,14 @@ export const accountantPreset: SiteConfig = {
             title: 'Tax preparation checklist',
             description:
               'Everything to gather before your first appointment, in the order we actually need it.',
-            file: '/assets/library/accountant/tax-preparation-checklist.pdf',
+            file: '/assets/site/tax-preparation-checklist.pdf',
             type: 'PDF checklist',
           },
           {
             title: 'Monthly bookkeeping overview',
             description:
               'Exactly what is reconciled, reviewed, and reported each month on a managed plan.',
-            file: '/assets/library/accountant/bookkeeping-services.pdf',
+            file: '/assets/site/bookkeeping-services.pdf',
             type: 'PDF overview',
           },
         ],
@@ -253,7 +253,7 @@ export const accountantPreset: SiteConfig = {
       'That experience set the pattern. We close books monthly, we talk to clients quarterly, and we treat the tax return as an output rather than the product. Today fifteen people serve just over three hundred businesses, which is as many as we can know properly.',
       'We are a CPA firm, not a franchise. Every engagement is signed by a licensed CPA, every plan is priced in advance, and every client has a named lead who answers their own email.',
     ],
-    image: '/assets/library/accountant/about.svg',
+    image: '/assets/site/about.svg',
     values: [
       {
         title: 'Published pricing',
@@ -320,13 +320,13 @@ export const accountantPreset: SiteConfig = {
             title: 'Tax preparation checklist',
             description:
               'Everything to gather before your first appointment, in the order we actually need it.',
-            file: '/assets/library/accountant/tax-preparation-checklist.pdf',
+            file: '/assets/site/tax-preparation-checklist.pdf',
             type: 'PDF checklist',
           },
           {
             title: 'Monthly bookkeeping overview',
             description: 'Exactly what is reconciled, reviewed, and reported each month.',
-            file: '/assets/library/accountant/bookkeeping-services.pdf',
+            file: '/assets/site/bookkeeping-services.pdf',
             type: 'PDF overview',
           },
         ],
@@ -500,7 +500,7 @@ export const accountantPreset: SiteConfig = {
       name: 'Claire Bennett, CPA',
       role: 'Managing Partner',
       bio: 'Claire founded the firm in 2009 and still reviews every new engagement personally. She specialises in manufacturing and multi-entity structures.',
-      image: '/assets/library/accountant/team-1.svg',
+      image: '/assets/site/team-1.svg',
       credentials: ['CPA, North Carolina', 'B.S. Accounting, UNC Charlotte', 'AICPA member'],
       specialties: ['Tax strategy', 'Manufacturing', 'Multi-entity'],
       email: 'claire@ledgerandco.com',
@@ -510,7 +510,7 @@ export const accountantPreset: SiteConfig = {
       name: 'Andre Okonkwo, CPA',
       role: 'Partner, Advisory',
       bio: 'Andre runs the CFO practice — forecasting, lender packs, and the pricing conversations that make forecasts worth having.',
-      image: '/assets/library/accountant/team-2.svg',
+      image: '/assets/site/team-2.svg',
       credentials: ['CPA, North Carolina', 'MBA, Wake Forest University'],
       specialties: ['Forecasting', 'Pricing', 'Lender reporting'],
       email: 'andre@ledgerandco.com',
@@ -519,7 +519,7 @@ export const accountantPreset: SiteConfig = {
       name: 'Sofia Marchetti',
       role: 'Client Accounting Manager',
       bio: 'Sofia leads the bookkeeping team and is the person who will email you before the fifth with a question rather than after with a correction.',
-      image: '/assets/library/accountant/team-3.svg',
+      image: '/assets/site/team-3.svg',
       credentials: ['QuickBooks ProAdvisor', 'Xero Certified'],
       specialties: ['Monthly close', 'Payroll', 'Process design'],
       email: 'sofia@ledgerandco.com',
@@ -531,13 +531,13 @@ export const accountantPreset: SiteConfig = {
       title: 'Tax preparation checklist',
       description:
         'Everything to gather before your first appointment, in the order we actually need it.',
-      file: '/assets/library/accountant/tax-preparation-checklist.pdf',
+      file: '/assets/site/tax-preparation-checklist.pdf',
       type: 'PDF checklist',
     },
     {
       title: 'Monthly bookkeeping overview',
       description: 'Exactly what is reconciled, reviewed, and reported each month on a managed plan.',
-      file: '/assets/library/accountant/bookkeeping-services.pdf',
+      file: '/assets/site/bookkeeping-services.pdf',
       type: 'PDF overview',
     },
   ],

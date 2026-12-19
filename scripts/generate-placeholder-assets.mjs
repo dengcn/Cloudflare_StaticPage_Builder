@@ -1,5 +1,5 @@
 /**
- * Generates the placeholder asset library in /public/assets/library/<category>/.
+ * Generates the placeholder asset library in /library/<category>/ (copied to /public/assets/site/ by use-client).
  *
  * These files exist so every category renders cleanly out of the box. Replace
  * them with real client photography (same file names) and nothing else changes.
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
-const LIBRARY = path.join(ROOT, 'public', 'assets', 'library');
+const LIBRARY = path.join(ROOT, 'library');
 
 const categories = {
   restaurant: {
@@ -467,4 +467,4 @@ for (const [category, palette] of Object.entries(categories)) {
   console.log(`${category.padEnd(12)} ${Object.keys(files).length} files`);
 }
 
-console.log(`\n${written} placeholder assets written to public/assets/library/`);
+console.log(`\n${written} placeholder assets written to library/`);

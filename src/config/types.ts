@@ -211,7 +211,7 @@ export interface MenuCategory {
 
 export interface Menu {
   categories: MenuCategory[];
-  /** Path to a downloadable PDF menu, e.g. /assets/library/restaurant/menu.pdf */
+  /** Path to a downloadable PDF menu, e.g. /assets/site/menu.pdf */
   pdf?: string;
   note?: string;
 }

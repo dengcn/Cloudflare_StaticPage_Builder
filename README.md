@@ -2,8 +2,9 @@
 
 A fast, static, single-config website platform for small businesses, built with
 **Astro + Tailwind CSS** and hosted on **Cloudflare Pages**. Seven business
-categories share one core engine; launching a client means editing one config
-file and dropping images into one folder.
+categories share one core engine. Each client lives in its own folder under
+`clients/` — one config file plus one asset folder — so one repository serves
+every client and a fix to the engine reaches all of them.
 
 > **Status:** All four phases complete — core engine, feature modules, seven
 > category presets with a full placeholder asset library, and the client
@@ -16,11 +17,17 @@ npm install
 npm run dev        # http://localhost:4321
 ```
 
-Switch the active category in `src/config/active-client.ts`:
+Pick what to build — a client, or one of the seven demos:
 
-```ts
-export const site: SiteConfig = presets.dentist; // restaurant | lawyer | …
+```bash
+npm run new-client -- acme-dental --from dentist --name "Acme Dental" --domain acmedental.com
+npm run use-client acme-dental     # or: npm run use-client demo:lawyer
+npm run dev
 ```
+
+The selection is remembered (git-ignored) and re-applied before every `dev`,
+`build` and `check`. On Cloudflare Pages, set the build variable
+`CLIENT=acme-dental` instead.
 
 The contact form is powered by a Cloudflare Pages Function, which Astro's dev
 server does not execute. To test it end to end:
@@ -37,15 +44,18 @@ With no provider configured the function still validates and logs the enquiry.
 
 | Script                     | What it does                                      |
 | -------------------------- | ------------------------------------------------- |
+| `npm run new-client -- <slug> --from <preset>` | Scaffold `clients/<slug>/` from a demo preset |
+| `npm run use-client <slug>` | Select a client (or `demo:<preset>`) to build   |
 | `npm run dev`              | Astro dev server                                  |
 | `npm run build`            | Static build into `dist/`                         |
 | `npm run preview`          | Preview the production build                      |
 | `npm run check`            | Type-check `src/` and `functions/` TypeScript     |
-| `npm run validate:presets` | Verify all 7 presets and their asset references   |
+| `npm run validate:presets` | Verify every demo and client, assets, and launch leftovers |
 | `npm run assets:placeholders` | Regenerate the placeholder asset library        |
 | `npm run ci`               | check + validate:presets + build                  |
 | `npm run cf:dev`           | Build output + Pages Functions locally            |
-| `npm run deploy`           | Build and deploy to Cloudflare Pages              |
+| `npm run deploy [slug]`    | Build and deploy to the client's own Pages project |
+| `npm run deploy:preview`   | Same, to the `preview` branch                     |
 
 ## Categories
 
@@ -64,17 +74,23 @@ Each preset has its own palette, typography, navigation, copy, and asset folder.
 ## How it fits together
 
 ```
+clients/<slug>/              ← one folder per client:
+  site.config.ts               the client's SiteConfig
+  assets/                      the client's images + PDFs (served at /assets/site/)
+  client.json                  source preset, Cloudflare Pages project, domain
 functions/api/contact.ts     Pages Function: validation, honeypot, Turnstile, email
-public/assets/library/<cat>  One folder per category: logo, hero, about, og, team-*, work-*, PDFs
+library/<preset>/            Demo/placeholder assets per category (copied by new-client)
 public/assets/shared/        Generic placeholders used across categories
-src/config/active-client.ts  ← the only file you edit per client
-src/config/types.ts          The SiteConfig contract every preset implements
-src/config/presets/          Seven ready-made configs + `presets` registry
+public/assets/site/          (generated) copy of the selected client's assets
+src/config/active-client.ts  Re-exports the selected site — don't edit
+src/config/generated/        (generated) selection written by use-client
+src/config/types.ts          The SiteConfig contract every config implements
+src/config/presets/          Seven demo configs + `presets` registry
 src/components/common/       Navbar, Footer, SEOHead, ContactForm, Icon, renderer
 src/components/modules/      Hero, Menu, Team, Portfolio, Services, Pricing, …
 src/layouts/BaseLayout.astro Injects brand colours + fonts as CSS variables
 src/pages/                   index, about, services, contact, 404
-scripts/                     Preset validator + placeholder asset generator
+scripts/                     use-client, new-client, deploy, validator, placeholder generator
 ```
 
 **Adding a section** is declarative: put an entry in the page's `sections` array
@@ -103,7 +119,10 @@ fall back to the top-level data arrays (`services`, `menu`, `team`, `portfolio`,
 
 ## Asset library
 
-`public/assets/library/<category>/` ships with generated placeholders:
+`library/<category>/` ships with generated placeholders. `new-client` copies
+them into `clients/<slug>/assets/`; `use-client` copies the selected site's
+folder to `public/assets/site/`, so a build only ever contains one client's
+files. Configs reference them as `/assets/site/<file>`.
 
 | File                  | Purpose                                    |
 | --------------------- | ------------------------------------------ |
@@ -115,13 +134,16 @@ fall back to the top-level data arrays (`services`, `menu`, `team`, `portfolio`,
 | `work-1…4.svg`        | Portfolio / product placeholders           |
 | `*.pdf`               | Menu, checklists, whitepapers, lookbooks   |
 
-Replace files in place (same names) and nothing else needs to change. Rerun
-`npm run assets:placeholders` to regenerate the originals.
+Replace files in a client's `assets/` folder (same names) and nothing else needs
+to change. Rerun `npm run assets:placeholders` to regenerate the demo library.
 
 ## Deployment
 
-1. Create a Cloudflare Pages project pointing at this repository.
-2. Build command `npm run build`, output directory `dist`.
+One Cloudflare Pages project per client, all built from this repository.
+
+1. Create a Pages project pointing at this repository (or run `npm run deploy <slug>`).
+2. Build command `npm run build`, output directory `dist`, build variable
+   `CLIENT=<slug>`.
 3. Add environment variables: `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`,
    `RESEND_API_KEY` (or `MAILCHANNELS_API_KEY`), plus `TURNSTILE_SECRET_KEY` if
    you enable CAPTCHA. Set the matching `forms.turnstileSiteKey` in the config.

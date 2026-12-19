@@ -5,17 +5,23 @@
   "type": "module",
   "description": "Multi-category static website template platform for small businesses, built with Astro + Tailwind and hosted on Cloudflare Pages.",
   "scripts": {
+    "predev": "node scripts/use-client.mjs",
     "dev": "astro dev",
     "start": "astro dev",
+    "prebuild": "node scripts/use-client.mjs",
     "build": "astro build",
     "preview": "astro preview",
+    "precheck": "node scripts/use-client.mjs",
     "check": "tsc --noEmit -p tsconfig.check.json && tsc --noEmit -p functions/tsconfig.json",
     "validate:presets": "node scripts/check-presets.mjs",
     "assets:placeholders": "node scripts/generate-placeholder-assets.mjs",
     "ci": "npm run check && npm run validate:presets && npm run build",
     "cf:dev": "wrangler pages dev ./dist",
-    "deploy": "npm run build && wrangler pages deploy ./dist",
-    "deploy:preview": "npm run build && wrangler pages deploy ./dist --branch preview"
+    "deploy": "node scripts/deploy.mjs",
+    "deploy:preview": "node scripts/deploy.mjs --preview",
+    "use-client": "node scripts/use-client.mjs",
+    "new-client": "node scripts/new-client.mjs",
+    "prestart": "node scripts/use-client.mjs"
   },
   "dependencies": {
     "@astrojs/tailwind": "^5.1.5",

@@ -15,7 +15,7 @@ export const dentistPreset: SiteConfig = {
     tagline: 'Calm, careful dentistry for the whole family.',
     description:
       'A modern family dental practice in north Seattle offering preventive care, restorative work, and same-week emergency appointments — with honest estimates before anything begins.',
-    logo: '/assets/library/dentist/logo.svg',
+    logo: '/assets/site/logo.svg',
     logoAlt: 'Northside Dental Studio logo',
     phone: '(206) 555-0177',
     email: 'hello@northsidedental.com',
@@ -72,7 +72,7 @@ export const dentistPreset: SiteConfig = {
     title: 'Northside Dental Studio — Family Dentist in North Seattle',
     description:
       'Preventive, restorative, and emergency dentistry in north Seattle. Same-week appointments, most insurance accepted, honest estimates before treatment.',
-    ogImage: '/assets/library/dentist/og.svg',
+    ogImage: '/assets/site/og.svg',
     keywords: [
       'dentist north Seattle',
       'family dentist Seattle',
@@ -109,7 +109,7 @@ export const dentistPreset: SiteConfig = {
         title: 'Dentistry that doesn’t feel like dentistry.',
         description:
           'Gentle preventive care, careful restorative work, and a team that explains the cost before it explains the treatment.',
-        image: '/assets/library/dentist/hero.svg',
+        image: '/assets/site/hero.svg',
         cta: { label: 'Request an appointment', href: '/contact' },
         secondaryCta: { label: 'See our treatments', href: '/services' },
       },
@@ -203,7 +203,7 @@ export const dentistPreset: SiteConfig = {
       'Dr. Amara Osei and Dr. Nathan Brooks met in residency at the University of Washington and built the practice around conservative dentistry — keeping natural tooth structure wherever it is safe to do so, and saying so plainly when a crown is genuinely the better option.',
       'We are a fully digital practice: intraoral scanning instead of impressions, same-day crowns for most posterior teeth, and low-dose imaging. Every treatment plan comes with a written estimate before we pick up an instrument.',
     ],
-    image: '/assets/library/dentist/about.svg',
+    image: '/assets/site/about.svg',
     values: [
       {
         title: 'No surprise billing',
@@ -267,7 +267,7 @@ export const dentistPreset: SiteConfig = {
             title: 'New patient information form',
             description:
               'Print and complete this before your first appointment to shorten check-in.',
-            file: '/assets/library/dentist/new-patient-forms.pdf',
+            file: '/assets/site/new-patient-forms.pdf',
             type: 'PDF form',
           },
         ],
@@ -417,7 +417,7 @@ export const dentistPreset: SiteConfig = {
       name: 'Dr. Amara Osei',
       role: 'Dentist & Co-Owner',
       bio: 'Amara focuses on restorative and cosmetic dentistry and is the person patients ask for when they are nervous. She teaches part-time at the UW School of Dentistry.',
-      image: '/assets/library/dentist/team-1.svg',
+      image: '/assets/site/team-1.svg',
       credentials: [
         'DDS, University of Washington',
         'Fellow, Academy of General Dentistry',
@@ -430,7 +430,7 @@ export const dentistPreset: SiteConfig = {
       name: 'Dr. Nathan Brooks',
       role: 'Dentist & Co-Owner',
       bio: 'Nathan handles endodontics and implant planning, and is the practice’s same-day crown specialist. He is happiest with a microscope and a difficult canal.',
-      image: '/assets/library/dentist/team-2.svg',
+      image: '/assets/site/team-2.svg',
       credentials: [
         'DDS, University of Washington',
         'Advanced education in general dentistry, UW',
@@ -443,7 +443,7 @@ export const dentistPreset: SiteConfig = {
       name: 'Lena Park, RDH',
       role: 'Lead Hygienist',
       bio: 'Lena has been with the practice for nine years and is the reason many patients describe a cleaning here as relaxing. She leads our periodontal programme.',
-      image: '/assets/library/dentist/team-3.svg',
+      image: '/assets/site/team-3.svg',
       credentials: ['RDH, Lake Washington Institute of Technology', 'Local anaesthesia endorsement'],
       specialties: ['Periodontal care', 'Preventive hygiene'],
     },
@@ -518,7 +518,7 @@ export const dentistPreset: SiteConfig = {
     {
       title: 'New patient information form',
       description: 'Print and complete this before your first appointment to shorten check-in.',
-      file: '/assets/library/dentist/new-patient-forms.pdf',
+      file: '/assets/site/new-patient-forms.pdf',
       type: 'PDF form',
     },
   ],
