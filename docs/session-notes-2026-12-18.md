@@ -386,3 +386,79 @@ node tools/validate-levels.mjs       # 3 levels
 - Next-round ideas, from the report: a boss level, sound effects, parallel
   worktrees (high scores, gamepad, touch), and a balance pass where Haiku
   runs the bot 100 times per level.
+
+---
+
+## 12. Java_Playwright: learning environment and course
+
+**Repo:** `/Users/leideng/cs/git_dengcn/Java_Playwright`. The course is
+commit `102ca30` on branch `course/learning-path`. It isn't merged into
+`main` or pushed yet.
+
+### What the repo already had
+- A Spring Boot 4.1.1 / Java 21 **practice app** covering about 14 UI
+  challenges: forms, 4-level nested iframes, a frameset, dialogs, drag and
+  drop, shadow DOM, tables, uploads, SSE and a JSON API.
+- **85 Playwright Java tests** in 12 classes, built on `PlaywrightTestBase`
+  (one browser per class, a fresh context per test, a trace and screenshot on
+  failure). These are the course's **answer key**.
+
+### Environment set up on this Mac
+- Maven 3.9.16 uses Homebrew's JDK 26, which compiles the Java 21 project fine.
+  macOS's own `java` command finds no JDK, so pick JDK 21 in the IDE
+  (IntelliJ → Download JDK) or `brew install openjdk@21`.
+- Chromium for Playwright 1.65.1 is installed in `~/Library/Caches/ms-playwright/`.
+  Firefox and WebKit are still to install, for lesson 17.
+- **The full suite passes on this Mac: 85 of 85.**
+
+### The course (`course/README.md`): 19 lessons in 4 modules, about 4 weeks at 1 hour a day
+| Module | Lessons |
+|---|---|
+| A. Foundations | 00 Setup · 01 First script (no framework) · 02 Test harness · 03 Locators · 04 Assertions and auto-waiting |
+| B. Real UI | 05 Forms · 06 Dropdowns and widgets · 07 Tables · 08 Dynamic content · 09 Frames and shadow DOM · 10 Dialogs, modals, new tabs · 11 Mouse and keyboard |
+| C. Beyond clicking | 12 Auth and storageState · 13 Network: API, `route` mocking, `waitForResponse` · 14 Files and screenshots · 15 Debugging |
+| D. Framework | 16 Page Objects · 17 Cross-browser, parallel, GitHub Actions CI · 18 Capstone |
+
+**How each lesson works:**
+- 📖 `course/lessons/NN-*.md`: concepts, Java examples, and "Selenium habit
+  to drop" notes.
+- ✍️ `src/test/java/com/example/playground/learn/LNN*Test.java`: delete
+  `@Disabled`, fill in the TODOs, then run `mvn test -Dtest=LNN…Test`.
+- ✅ The reference is the matching method in `e2e/*Test.java`. Look only
+  after trying.
+
+**Covers what the reference suite lacks:** role and label locators (the suite
+uses test IDs almost everywhere), `route` mocking, `waitForResponse`,
+popups and new tabs, Page Objects, cross-browser runs, parallel execution
+(which first needs the base class's static `playwright`/`browser` fields made
+safe), and CI.
+
+**Verified by running it:**
+- L01 runs as-is and passes.
+- L15's 4 tests are **broken on purpose**, and each fails for its intended
+  reason: strict mode (31 links), timing, a missing dialog handler, the wrong
+  frame.
+- The L16 `LoginPage` example passes against the real login page.
+- `mvn test`: 162 run, 0 failures, 76 skipped (the exercise stubs).
+
+**Corrections made while checking against the app:**
+- "Email" appears 4 times on `/showcase`, which is now a deliberate
+  strict-mode exercise.
+- The iframe test ID is `frame-level-1-iframe`.
+- The base class's `playwright` field is private, so API exercises use
+  `context.request()`.
+- JSON is parsed with JsonPath, because Spring Boot 4 moved Jackson 3 to new
+  package names.
+
+### Start here
+```bash
+cd /Users/leideng/cs/git_dengcn/Java_Playwright
+git switch course/learning-path
+open course/README.md
+mvn test -Dtest=L01FirstScriptTest -Dplaywright.headless=false -Dplaywright.slowmo=800
+```
+
+### Still to do
+- Merge `course/learning-path` into `main`, then push.
+- Install Firefox and WebKit before lesson 17:
+  `mvn exec:java -Dexec.args="install firefox webkit"`.
