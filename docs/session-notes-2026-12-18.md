@@ -314,3 +314,75 @@ builder on Sonnet, content-writer and qa on Haiku) added an 8th preset,
 `veterinarian`. Full write-up: [demo/multi-agent-demo-report.md](demo/multi-agent-demo-report.md).
 Spec: [demo/veterinarian-spec.md](demo/veterinarian-spec.md). Agent
 definitions: `.claude/agents/`.
+
+---
+
+## 11. Multi-agent demo 2: "Mossbreaker" tank game (built from scratch)
+
+**Project:** `/Users/leideng/cs/AgentTest/testAgent/tank-game`. It is a
+separate local git repo, initial commit `0d13df2` on `main`, with no GitHub
+remote yet. Full write-up: `tank-game/docs/DEMO-REPORT.md`. Spec:
+`tank-game/docs/SPEC.md`.
+
+**What it is:** an original top-down tank game in HTML5 Canvas and vanilla JS
+modules, with no build step and no dependencies.
+- **Story:** a salvage rover clears greenhouse vaults taken over by feral drones.
+- **Content:** 3 levels, 3 enemy types (Skitter, Warden, Hulk), 4 terrain
+  types, 2 pickups and 12 SVG sprites.
+- **Code:** pure game logic in `src/core/` (seeded RNG, fixed timestep),
+  tested with 53 `node:test` unit tests plus a level validator.
+
+```bash
+cd /Users/leideng/cs/AgentTest/testAgent/tank-game
+python3 -m http.server 8000          # open http://localhost:8000 · Enter, arrows/WASD, Space, P
+node --test tests/*.test.mjs         # 53 tests
+node tools/validate-levels.mjs       # 3 levels
+```
+
+### Team and cost split
+| Agent | Model | Tokens | Job |
+|---|---|---|---|
+| game-designer | **Opus** | ≈ 55k (fewest) | Spec (rules, numbers, modules, level schema, file ownership, QA criteria) and the final review |
+| engine-coder | **Sonnet** | ≈ 90k (most) | About 1,600 lines across 18 files, 53 tests, a headless bot run |
+| level-artist | **Haiku** | ≈ 69k | 3 maps and 12 sprites; wrote its own rule checker |
+| qa | **Haiku** | ≈ 45k | Ran every check twice, including an HTTP smoke test; never edited |
+
+### Flow
+1. The designer (Opus) wrote the spec.
+2. The coder (Sonnet) and the artist (Haiku) worked **in parallel**, with
+   file ownership split in the spec.
+3. QA (Haiku) passed all 9 checks.
+4. The designer, **continued** with its spec still in context, requested
+   changes.
+5. Both workers, **continued**, applied the fixes in parallel.
+6. QA passed again with 53 tests.
+
+### Main takeaways
+- **QA passed, but the Opus review still found a must-fix:** the SVGs had no
+  width/height, which can make `drawImage` throw in some browsers and stop
+  the game loop. It also caught balance problems (level 3 was too hard), AI
+  flicker, a fire roll that did nothing, and no pause when the window loses
+  focus. Tests check against the spec; the review checks the spec itself and
+  the real-world behaviour.
+- **One written spec plus clear file ownership** is what makes parallel
+  agents safe.
+- **Continued agents keep their context,** so follow-ups are short and cheap.
+- **Agents report their limits:** the coder listed 10 places where it
+  interpreted the spec and said it never tested in a browser, which told the
+  reviewer where to look.
+- **The expensive model made every key decision with the fewest tokens.**
+  Cheap models carried the bulk of the content and the checking.
+
+### Comparing the two demos
+| | Veterinarian preset (§10) | Mossbreaker (this section) |
+|---|---|---|
+| Kind of work | Extending an existing codebase | Greenfield project |
+| Opus review found | Content and logic contradictions (hours, insurance claims) | A browser crash risk, balance, game feel |
+| Parallel workers | content-writer (Haiku) + builder (Sonnet) | level-artist (Haiku) + engine-coder (Sonnet) |
+
+### Still to do
+- Play it in a real browser. No agent could, so this is the real end-to-end test.
+- Optionally push to a new GitHub repo (private is fine).
+- Next-round ideas, from the report: a boss level, sound effects, parallel
+  worktrees (high scores, gamepad, touch), and a balance pass where Haiku
+  runs the bot 100 times per level.
